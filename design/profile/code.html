@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-DEFAULT bg-brand-orange text-on-brand-orange flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">BuySmart</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../login/Login.html" aria-label="Sign in" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+        </a>
+        <a href="../cart/Cart.html" aria-label="Open shopping cart" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change relative">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-orange text-on-brand-orange font-mono text-mono-sm flex items-center justify-center tabular-nums" data-design-text-token="mono-sm">2</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- User Identity Header -->
+      <section class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center gap-gutter-lg">
+        <img src="images/image_1.png" alt="Alex Mercer" class="w-16 h-16 rounded-full object-cover border-2 border-brand-orange shrink-0">
+        <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+          <h1 class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Alex Mercer</h1>
+          <span class="font-mono text-mono-sm text-brand-orange" data-design-text-token="mono-sm">@alex_mercer</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">alex@buysmart.app</span>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-brand-white text-on-brand-white font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro Member</span>
+      </section>
+
+      <!-- Shipping Address -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Shipping Address</h2>
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-brand-orange text-headline-md" aria-hidden="true">location_on</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Home · Default</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                  742 Valencia St, Apt 4B<br>San Francisco, CA 94110
+                </p>
+              </div>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-brand-orange font-label text-label-md hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Edit Address</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- My Orders -->
+      <section id="orders" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">My Orders</h2>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-brand-orange tabular-nums" data-design-text-token="mono-sm">3 orders</span>
+            <button id="close-orders-btn" type="button" aria-label="Hide orders" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-brand-white border border-dark-outline-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Status Filter Pills -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Filter orders by status">
+          <button type="button" data-order-filter="all" aria-selected="true" class="order-filter-btn px-gutter-lg py-gutter-xs rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span data-design-text-token="label-md">All (3)</span>
+          </button>
+          <button type="button" data-order-filter="transit" aria-selected="false" class="order-filter-btn px-gutter-lg py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-brand-orange font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span data-design-text-token="label-md">In Transit (1)</span>
+          </button>
+          <button type="button" data-order-filter="delivered" aria-selected="false" class="order-filter-btn px-gutter-lg py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-brand-orange font-label text-label-md shrink-0 transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Delivered (2)</span>
+          </button>
+        </div>
+
+        <!-- Order List -->
+        <div id="order-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Order 1: In Transit -->
+          <article data-order-status="transit" class="order-card rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-brand-white tabular-nums" data-design-text-token="mono-sm">ORDER #BS-84920</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Dec 25, 2026</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-brand-orange text-brand-orange font-label text-label-sm" data-design-text-token="label-sm">In Transit</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md py-gutter-sm border-y border-dark-outline-variant">
+              <img src="images/image_2.png" alt="Pulse ANC Headphones" class="w-14 h-14 rounded-DEFAULT object-cover bg-dark-surface-container-lowest shrink-0">
+              <div class="flex flex-col flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Pulse ANC Headphones</h3>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">+ AeroBuds Pro 2 · 2 items</span>
+              </div>
+              <span class="font-mono text-title-md text-brand-white tabular-nums shrink-0">$441.84</span>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-dark-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">local_shipping</span>
+                Arrives Dec 28
+              </span>
+              <a href="../checkout/Checkout.html" class="px-gutter-lg py-gutter-xs rounded-full bg-dark-surface-container-high text-brand-orange font-label text-label-md hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Track Order</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Order 2: Delivered -->
+          <article data-order-status="delivered" class="order-card rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-brand-white tabular-nums" data-design-text-token="mono-sm">ORDER #BS-84105</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Dec 11, 2026</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-success text-success font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md py-gutter-sm border-y border-dark-outline-variant">
+              <img src="images/image_3.png" alt="Apex Titanium Watch" class="w-14 h-14 rounded-DEFAULT object-cover bg-dark-surface-container-lowest shrink-0">
+              <div class="flex flex-col flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Apex Titanium Watch</h3>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Qty 1 · Obsidian Strap</span>
+              </div>
+              <span class="font-mono text-title-md text-brand-white tabular-nums shrink-0">$329.00</span>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <a href="../product-details/ProductDetails.html?id=apex-watch" class="font-label text-label-md text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+                <span data-design-text-token="label-md">View Product</span>
+              </a>
+              <a href="../cart/Cart.html" class="px-gutter-lg py-gutter-xs rounded-full bg-brand-white text-on-brand-white font-label text-label-md hover:bg-brand-orange hover:text-on-brand-orange transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Buy Again</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Order 3: Delivered -->
+          <article data-order-status="delivered" class="order-card rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-brand-white tabular-nums" data-design-text-token="mono-sm">ORDER #BS-83742</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Nov 24, 2026</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-success text-success font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md py-gutter-sm border-y border-dark-outline-variant">
+              <img src="images/image_4.png" alt="KeyCraft 65 Wireless" class="w-14 h-14 rounded-DEFAULT object-cover bg-dark-surface-container-lowest shrink-0">
+              <div class="flex flex-col flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-brand-white" data-design-text-token="title-md">KeyCraft 65 Wireless</h3>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Qty 1 · Tactile Brown</span>
+              </div>
+              <span class="font-mono text-title-md text-brand-white tabular-nums shrink-0">$169.00</span>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <a href="../product-details/ProductDetails.html?id=keycraft-65" class="font-label text-label-md text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+                <span data-design-text-token="label-md">View Product</span>
+              </a>
+              <a href="../cart/Cart.html" class="px-gutter-lg py-gutter-xs rounded-full bg-brand-white text-on-brand-white font-label text-label-md hover:bg-brand-orange hover:text-on-brand-orange transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Buy Again</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Account Settings -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Settings</h2>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">notifications</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Order &amp; Restock Alerts</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Push notifications enabled</span>
+              </div>
+            </div>
+            <button id="notif-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle notifications" class="w-11 h-6 rounded-full bg-brand-orange p-1 flex items-center justify-end transition-colors duration-state-change">
+              <span class="w-4 h-4 rounded-full bg-brand-white block"></span>
+            </button>
+          </div>
+
+          <button id="order-history-btn" type="button" aria-expanded="false" aria-controls="orders" class="w-full text-left p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">receipt_long</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Order History</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">1 in transit · 2 delivered</span>
+              </div>
+            </div>
+            <span id="order-history-chevron" class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <a href="../visa-card/VisaCard.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">credit_card</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Payment Methods</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Visa •••• 4829</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Other & Sign Out -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Other</h2>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <a href="../home/Home.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">help</span>
+              <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Help &amp; Support</span>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../register/Register.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">person_add</span>
+              <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Create Another Account</span>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <a href="../login/Login.html" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-orange font-label text-label-lg hover:border-brand-orange transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign Out</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../products/Products.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
+      </a>
+      <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-orange">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('notif-toggle');
+      let on = true;
+      toggle.addEventListener('click', () => {
+        on = !on;
+        toggle.setAttribute('aria-checked', String(on));
+        toggle.className = on
+          ? 'w-11 h-6 rounded-full bg-brand-orange p-1 flex items-center justify-end transition-colors duration-state-change'
+          : 'w-11 h-6 rounded-full bg-dark-surface-container-highest p-1 flex items-center justify-start transition-colors duration-state-change';
+      });
+      const filterBtns = document.querySelectorAll('.order-filter-btn');
+      const orderCards = document.querySelectorAll('.order-card');
+      const activeClasses = 'order-filter-btn px-gutter-lg py-gutter-xs rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md shrink-0 transition-colors duration-state-change';
+      const inactiveClasses = 'order-filter-btn px-gutter-lg py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-brand-orange font-label text-label-md shrink-0 transition-colors duration-state-change';
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-order-filter');
+          filterBtns.forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', String(selected));
+            b.className = selected ? activeClasses : inactiveClasses;
+          });
+          orderCards.forEach((card) => {
+            const status = card.getAttribute('data-order-status');
+            card.hidden = target !== 'all' && status !== target;
+          });
+        });
+      });
+
+      const orderHistoryBtn = document.getElementById('order-history-btn');
+      const closeOrdersBtn = document.getElementById('close-orders-btn');
+      const ordersSection = document.getElementById('orders');
+      const orderHistoryChevron = document.getElementById('order-history-chevron');
+
+      function setOrdersVisible(visible) {
+        ordersSection.hidden = !visible;
+        orderHistoryBtn.setAttribute('aria-expanded', String(visible));
+        orderHistoryChevron.classList.toggle('rotate-90', visible);
+        if (visible) {
+          ordersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      orderHistoryBtn.addEventListener('click', () => {
+        setOrdersVisible(ordersSection.hidden);
+      });
+
+      closeOrdersBtn.addEventListener('click', () => {
+        setOrdersVisible(false);
+      });
+    })();
+  </script>
+
+
+</body></html>

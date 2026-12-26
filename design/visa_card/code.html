@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Card — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../profile/Profile.html" aria-label="Back to Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Visa Card</h1>
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-sm text-brand-orange" data-design-text-token="mono-sm">VISA</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Mode Switcher: Register New vs Update Saved -->
+      <section class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant" role="tablist" aria-label="Card action mode">
+        <button type="button" data-mode="register" aria-selected="true" class="mode-tab-btn py-gutter-sm px-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Register Card</span>
+        </button>
+        <button type="button" data-mode="update" aria-selected="false" class="mode-tab-btn py-gutter-sm px-gutter-md rounded-full text-dark-on-surface-variant hover:text-brand-white font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Update •••• 4829</span>
+        </button>
+      </section>
+
+      <!-- Live Visa Card Preview -->
+      <section class="rounded-xl bg-dark-surface-container-high border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" aria-label="Visa card preview">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-brand-orange text-headline-md" aria-hidden="true">credit_card</span>
+            <span class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">VISA</span>
+          </div>
+          <span id="preview-badge" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">New Card</span>
+        </div>
+
+        <div class="font-mono text-title-lg text-brand-white tabular-nums" id="preview-number" data-design-text-token="title-lg">4532 •••• •••• ••••</div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Cardholder</span>
+            <span id="preview-holder" class="font-title text-title-md text-brand-white truncate" data-design-text-token="title-md">Alex Mercer</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Expires</span>
+            <span id="preview-expiry" class="font-mono text-title-md text-brand-white tabular-nums" data-design-text-token="title-md">MM/YY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Confirmation Banner -->
+      <div id="visa-saved-banner" hidden class="rounded-lg bg-dark-surface-container border border-success p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span id="visa-saved-text" class="font-body text-body-sm text-brand-white" data-design-text-token="body-sm">Visa card registered to your account.</span>
+      </div>
+
+      <!-- Visa Information Form -->
+      <form id="visa-form" class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="form-heading" class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Register Visa Details</h2>
+          <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">lock</span>
+        </div>
+
+        <!-- Cardholder Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Cardholder Name</span>
+          <input id="card-holder" type="text" placeholder="Alex Mercer" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+        </label>
+
+        <!-- Visa Card Number -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Visa Card Number</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">credit_card</span>
+            <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4532 0000 0000 4829" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+          </div>
+        </label>
+
+        <!-- Expiry Date & CVV -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Expiry Date</span>
+            <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">CVV</span>
+            <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+          </label>
+        </div>
+
+        <!-- Billing ZIP -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Billing ZIP Code</span>
+          <input id="card-zip" type="text" inputmode="numeric" maxlength="10" placeholder="94107" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+        </label>
+
+        <!-- Default Payment Toggle -->
+        <div class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Set as Default Card</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Use automatically at checkout</span>
+          </div>
+          <button id="default-toggle" type="button" role="switch" aria-checked="true" aria-label="Set as default card" class="w-11 h-6 rounded-full bg-brand-orange p-1 flex items-center justify-end transition-colors duration-state-change shrink-0">
+            <span class="w-4 h-4 rounded-full bg-brand-white block"></span>
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="visa-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary active:scale-95 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+          <span id="visa-submit-label" data-design-text-token="label-lg">Register Visa Card</span>
+        </button>
+      </form>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../products/Products.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
+      </a>
+      <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-orange">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const modeBtns = document.querySelectorAll('.mode-tab-btn');
+      const formHeading = document.getElementById('form-heading');
+      const submitLabel = document.getElementById('visa-submit-label');
+      const previewBadge = document.getElementById('preview-badge');
+      const previewNumber = document.getElementById('preview-number');
+      const previewHolder = document.getElementById('preview-holder');
+      const previewExpiry = document.getElementById('preview-expiry');
+
+      const holderInput = document.getElementById('card-holder');
+      const numberInput = document.getElementById('card-number');
+      const expiryInput = document.getElementById('card-expiry');
+      const cvvInput = document.getElementById('card-cvv');
+      const zipInput = document.getElementById('card-zip');
+
+      const defaultToggle = document.getElementById('default-toggle');
+      const visaForm = document.getElementById('visa-form');
+      const savedBanner = document.getElementById('visa-saved-banner');
+      const savedText = document.getElementById('visa-saved-text');
+
+      let currentMode = 'register';
+      const activeTabClasses = 'mode-tab-btn py-gutter-sm px-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md transition-colors duration-state-change';
+      const inactiveTabClasses = 'mode-tab-btn py-gutter-sm px-gutter-md rounded-full text-dark-on-surface-variant hover:text-brand-white font-label text-label-md transition-colors duration-state-change';
+
+      function syncPreview() {
+        const rawNum = numberInput.value.replace(/\D/g, '');
+        if (rawNum.length > 0) {
+          const groups = rawNum.match(/.{1,4}/g) || [];
+          previewNumber.textContent = groups.join(' ');
+        } else {
+          previewNumber.textContent = '4532 •••• •••• ••••';
+        }
+        previewHolder.textContent = holderInput.value.trim() || 'Alex Mercer';
+        previewExpiry.textContent = expiryInput.value.trim() || 'MM/YY';
+      }
+
+      numberInput.addEventListener('input', () => {
+        const digits = numberInput.value.replace(/\D/g, '').slice(0, 16);
+        numberInput.value = (digits.match(/.{1,4}/g) || []).join(' ');
+        syncPreview();
+      });
+
+      expiryInput.addEventListener('input', () => {
+        const digits = expiryInput.value.replace(/\D/g, '').slice(0, 4);
+        if (digits.length >= 3) {
+          expiryInput.value = digits.slice(0, 2) + '/' + digits.slice(2);
+        } else {
+          expiryInput.value = digits;
+        }
+        syncPreview();
+      });
+
+      holderInput.addEventListener('input', syncPreview);
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.getAttribute('data-mode');
+          modeBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-selected', String(isSelected));
+            b.className = isSelected ? activeTabClasses : inactiveTabClasses;
+          });
+          savedBanner.hidden = true;
+
+          if (currentMode === 'update') {
+            formHeading.textContent = 'Update Visa •••• 4829';
+            submitLabel.textContent = 'Update Visa Card';
+            previewBadge.textContent = 'Saved Card';
+            holderInput.value = 'Alex Mercer';
+            numberInput.value = '4532 8410 2290 4829';
+            expiryInput.value = '09/28';
+            cvvInput.value = '842';
+            zipInput.value = '94107';
+          } else {
+            formHeading.textContent = 'Register Visa Details';
+            submitLabel.textContent = 'Register Visa Card';
+            previewBadge.textContent = 'New Card';
+            holderInput.value = '';
+            numberInput.value = '';
+            expiryInput.value = '';
+            cvvInput.value = '';
+            zipInput.value = '';
+          }
+          syncPreview();
+        });
+      });
+
+      if (defaultToggle) {
+        defaultToggle.addEventListener('click', () => {
+          const isChecked = defaultToggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          defaultToggle.setAttribute('aria-checked', String(next));
+          defaultToggle.classList.toggle('bg-brand-orange', next);
+          defaultToggle.classList.toggle('bg-dark-surface-container-highest', !next);
+          defaultToggle.classList.toggle('justify-end', next);
+          defaultToggle.classList.toggle('justify-start', !next);
+        });
+      }
+
+      if (visaForm) {
+        visaForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const digits = numberInput.value.replace(/\D/g, '');
+          const last4 = digits.slice(-4) || '4829';
+          savedText.textContent = currentMode === 'update'
+            ? 'Visa •••• ' + last4 + ' details updated.'
+            : 'Visa •••• ' + last4 + ' registered to your account.';
+          savedBanner.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

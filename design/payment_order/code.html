@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment &amp; Order — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../cart/Cart.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to cart" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Payment &amp; Order</span>
+      <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">lock</span>
+        SSL
+      </span>
+    </header>
+
+    <!-- Main Checkout Form View -->
+    <main id="checkout-view" class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Delivery Address -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h1 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Delivery Address</h1>
+          <a href="../profile/Profile.html" class="font-label text-label-md text-brand-orange hover:underline" data-design-text-token="label-md">Change</a>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-brand-orange text-headline-md" aria-hidden="true">location_on</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Alex Mercer · Home</span>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              742 Valencia St, Apt 4B, San Francisco, CA 94110
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Section -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Payment Method</h2>
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Payment method">
+          <button type="button" data-method="visa" class="pay-option rounded-lg bg-dark-surface-container border-2 border-brand-orange p-gutter-md flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">credit_card</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Visa •••• 4829</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Expires 09/28</span>
+              </div>
+            </div>
+            <span class="pay-check material-symbols-outlined text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+          </button>
+
+          <button type="button" data-method="new-card" class="pay-option rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md text-left hover:border-brand-orange transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">add_card</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Use Another Card</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Credit or debit card</span>
+              </div>
+            </div>
+            <span class="pay-check material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+
+        <!-- New Card Inputs (shown when "Use Another Card" is selected) -->
+        <div id="new-card-fields" hidden class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md mt-gutter-xs">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Card Number</span>
+            <input type="text" inputmode="numeric" placeholder="4242 •••• •••• 4242" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Expiry</span>
+              <input type="text" inputmode="numeric" placeholder="MM/YY" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">CVC</span>
+              <input type="text" inputmode="numeric" placeholder="123" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Section -->
+      <section class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Order Details</h2>
+          <span class="font-mono text-mono-sm text-brand-orange tabular-nums" data-design-text-token="mono-sm">2 items</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-brand-white" data-design-text-token="body-md">Pulse ANC Headphones × 1</span>
+            <span class="font-mono text-body-md text-brand-white tabular-nums" data-design-text-token="body-md">$249.00</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-brand-white" data-design-text-token="body-md">AeroBuds Pro 2 × 1</span>
+            <span class="font-mono text-body-md text-brand-white tabular-nums" data-design-text-token="body-md">$149.00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Subtotal</span>
+            <span class="font-mono text-body-sm text-brand-white tabular-nums" data-design-text-token="body-sm">$398.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Express Delivery</span>
+            <span class="font-mono text-body-sm text-brand-white tabular-nums" data-design-text-token="body-sm">$12.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Estimated Tax (8%)</span>
+            <span class="font-mono text-body-sm text-brand-white tabular-nums" data-design-text-token="body-sm">$31.84</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between">
+          <span class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Total</span>
+          <span class="font-mono text-headline-md text-brand-orange tabular-nums" data-design-text-token="headline-md">$441.84</span>
+        </div>
+
+        <button id="pay-now-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary active:scale-95 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Pay $441.84</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Order Confirmation View (toggled on Pay) -->
+    <main id="confirmation-view" hidden class="flex-1 px-page-margin pt-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-lg">
+      <div class="w-16 h-16 rounded-full bg-brand-orange text-on-brand-orange flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">check</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-brand-orange tabular-nums" data-design-text-token="mono-sm">ORDER #BS-84920</span>
+        <h1 class="font-headline text-headline-lg-mobile text-brand-white" data-design-text-token="headline-lg-mobile">Order Confirmed</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Paid $441.84 with Visa •••• 4829. Estimated delivery by Dec 28.
+        </p>
+      </div>
+      <div class="w-full flex flex-col gap-gutter-sm pt-gutter-md">
+        <a href="../home/Home.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Continue Shopping</span>
+        </a>
+        <a href="../profile/Profile.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-white text-on-brand-white font-label text-label-lg hover:bg-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View Order History</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../products/Products.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const options = document.querySelectorAll('.pay-option');
+      const newCardFields = document.getElementById('new-card-fields');
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const method = opt.dataset.method;
+          newCardFields.hidden = method !== 'new-card';
+          options.forEach((o) => {
+            const active = o === opt;
+            o.className = active
+              ? 'pay-option rounded-lg bg-dark-surface-container border-2 border-brand-orange p-gutter-md flex items-center justify-between gap-gutter-md text-left'
+              : 'pay-option rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md text-left hover:border-brand-orange transition-colors duration-state-change';
+            const check = o.querySelector('.pay-check');
+            check.textContent = active ? 'radio_button_checked' : 'radio_button_unchecked';
+            check.style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
+            check.className = active
+              ? 'pay-check material-symbols-outlined text-brand-orange'
+              : 'pay-check material-symbols-outlined text-dark-on-surface-variant';
+          });
+        });
+      });
+
+      document.getElementById('pay-now-btn').addEventListener('click', () => {
+        document.getElementById('checkout-view').hidden = true;
+        document.getElementById('confirmation-view').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

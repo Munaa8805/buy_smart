@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../products/Products.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to products" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Product Details</span>
+      <button id="fav-btn" type="button" aria-label="Save product" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change">
+        <span id="fav-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Favorite Confirmation Banner -->
+      <div id="fav-banner" hidden class="rounded-lg bg-dark-surface-container border border-brand-orange px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <span id="fav-banner-text" class="font-body text-body-sm text-brand-white" data-design-text-token="body-sm">Saved to Favorite Products</span>
+        <a href="../favorites/Favorites.html" class="font-label text-label-md text-brand-orange hover:underline shrink-0" data-design-text-token="label-md">View Favorites</a>
+      </div>
+
+      <!-- Product Image Gallery -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="rounded-xl bg-dark-surface-container border border-dark-outline-variant aspect-square w-full overflow-hidden">
+          <img id="main-image" src="images/image_1.png" alt="Pulse ANC Headphones" class="w-full h-full object-cover">
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" class="thumb-btn rounded-md overflow-hidden border-2 border-brand-orange aspect-square bg-dark-surface-container" data-src="https://lh3.googleusercontent.com/aida/ALJJyrCbzkGEREML5KE9rKXPtTgkKd2zBT-JGWZnLoSVMtwIdXy03bU_FpFguYCFjACqvtciU5w1M1fn5qSdb3pehoJWKarJhakOsMg4sN4A00CeLn1ZK8J8ts6Nr06sP5dJGKEY6CjoI5DDn_eQx6SWTBrzHN1PeqkdFBgkaqCwFOt5sqqZLsGGeuYFBtItHFoCYVX3Qed3enZsXqMzSWBlJrVFmIQ8D6Mt0fG-DhQL03AQpBOyBJxG40r7kjU" data-stitch-original-data-src="a35bc583b624b13e===../../images/prod_headphones.jpg">
+            <img src="images/image_1.png" alt="Front view" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="thumb-btn rounded-md overflow-hidden border border-dark-outline-variant aspect-square bg-dark-surface-container" data-src="https://lh3.googleusercontent.com/aida/ALJJyrCmdlk0TYcgFbXwRNFbcAzDmNkxY7p89K-bZvc97ArkM-sRocaUBEphL7sJzLUoSmGI3Njvk0zcwGJkWxnOTORBiIKKymhfpfdQM4izL7djl6BG2BrK5X3NFheH7uQqHGybgJ2Jy7YEbW6Ug1Cwxe1dhu4_6vPRSsQyCLDMffwS1tc_RQrCx4dMI64xQRxnqqjmbCg64SKRQEaoM6oT2nH2eJYbUjWq5932rymIxFQKoomtrp3zOA" data-stitch-original-data-src="335546dd2ae4ddd6===../../images/prod_earbuds.jpg">
+            <img src="images/image_2.png" alt="Compact case view" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="thumb-btn rounded-md overflow-hidden border border-dark-outline-variant aspect-square bg-dark-surface-container" data-src="https://lh3.googleusercontent.com/aida/ALJJyrA25dXdAa4AXKkQcQKHlAZaHz7mIXbU_g1lN6sQjxBt88bi957qn7qCjWvC3YAH4oiL-BM71tuscZtodPmyRfkD3fX5mFg_9Q_TiZ0-5pfD1O_b2FUbSstJZ6DLMebjAP6auir5nX3Sjz4IWCBD4L6ZlrR750q2qaFzTL2uGZ0wPA7k8BUl8nXkj2EM6A6IzPJwE9zijk9CjD8DJXD8g23yKrE41rgNWZ_owTf-C-75X1FM4OED" data-stitch-original-data-src="1bd583a024d84e3a===../../images/prod_speaker.jpg">
+            <img src="images/image_3.png" alt="Studio pairing" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="thumb-btn rounded-md overflow-hidden border border-dark-outline-variant aspect-square bg-dark-surface-container" data-src="https://lh3.googleusercontent.com/aida/ALJJyrBmhzq0zXx1E4fgUe-dH4KGDXjoR5et4EnhNtHpBtPsKAxcOEXFqK1O-pgf5vpeRzRGYuulUQHaDbgi5-_2hMf3GInwNECh735FGXDpV7byepdzshj5cz2Mskdob7_q-e3ftNqqDXVnrtsKWX242BLn98l1ovVJbCTyk3Di27LICXfZJCoJxXFKsb60CS1Mb4lg15lGef5OzIlNR7p0ntyL_9aWDn8FL1pgFPnrXWV4z9ZYDNPWLg" data-stitch-original-data-src="4dc6fab246293756===../../images/prod_charger.jpg">
+            <img src="images/image_4.png" alt="Charging dock" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </section>
+
+      <!-- Title, Rating, Stock & Price -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="prod-category" class="font-label text-label-md text-brand-orange" data-design-text-token="label-md">Audio</span>
+          <span id="prod-stock" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">18 in stock · Ships today</span>
+        </div>
+        <h1 id="prod-title" class="font-headline text-headline-lg-mobile text-brand-white" data-design-text-token="headline-lg-mobile">
+          Pulse ANC Headphones
+        </h1>
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+          <span id="prod-price" class="font-mono text-headline-md text-brand-white tabular-nums" data-design-text-token="headline-md">$249.00</span>
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+            <span class="material-symbols-outlined text-label-lg text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span id="prod-rating" class="font-label text-label-md text-brand-white tabular-nums" data-design-text-token="label-md">4.9</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">(142 reviews)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Product Information -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Overview</h2>
+        <p id="prod-desc" class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Engineered with hybrid active noise cancellation, 40mm custom neodymium drivers, and memory-foam ear cushions for all-day studio clarity. Seamlessly switches between laptop and phone via multipoint Bluetooth 5.3.
+        </p>
+      </section>
+
+      <!-- Technical Specifications -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Specifications</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Battery Life</span>
+            <span class="font-mono text-mono-sm text-brand-white tabular-nums" data-design-text-token="mono-sm">38 hrs (ANC On)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Connectivity</span>
+            <span class="font-mono text-mono-sm text-brand-white" data-design-text-token="mono-sm">BT 5.3 / USB-C</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Weight</span>
+            <span class="font-mono text-mono-sm text-brand-white tabular-nums" data-design-text-token="mono-sm">254 g</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Warranty</span>
+            <span class="font-mono text-mono-sm text-brand-white" data-design-text-token="mono-sm">2-Year BuySmart</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add to Cart Action -->
+      <section class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm">
+          <button id="qty-dec" type="button" aria-label="Decrease quantity" class="w-7 h-7 rounded-full flex items-center justify-center text-brand-white hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+          </button>
+          <span id="qty-val" class="font-mono text-label-lg text-brand-white tabular-nums w-5 text-center" data-design-text-token="label-lg">1</span>
+          <button id="qty-inc" type="button" aria-label="Increase quantity" class="w-7 h-7 rounded-full flex items-center justify-center text-brand-white hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <button id="add-to-cart-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary active:scale-95 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="cart-btn-label" data-design-text-token="label-lg">Add to Cart</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../products/Products.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-orange">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="a35bc583b624b13e===../../images/prod_headphones.jpg|||30d5a8fa0df47be7===../../images/prod_smartwatch.jpg|||1bd583a024d84e3a===../../images/prod_speaker.jpg|||260322297014440e===../../images/prod_keyboard.jpg|||335546dd2ae4ddd6===../../images/prod_earbuds.jpg|||2780b2afcc107ba9===../../images/prod_lamp.jpg|||7f4c8f92341d7c1c===../../images/prod_backpack.jpg|||3580273b1ce85bed===../../images/prod_bottle.jpg|||f8ea739f7f2f0535===../../images/prod_mouse.jpg|||4dc6fab246293756===../../images/prod_charger.jpg">
+    (function () {
+      const catalog = {
+        headphones: { title: 'Pulse ANC Headphones', cat: 'Audio', price: '$249.00', stock: '18 in stock · Ships today', rating: '4.9', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbzkGEREML5KE9rKXPtTgkKd2zBT-JGWZnLoSVMtwIdXy03bU_FpFguYCFjACqvtciU5w1M1fn5qSdb3pehoJWKarJhakOsMg4sN4A00CeLn1ZK8J8ts6Nr06sP5dJGKEY6CjoI5DDn_eQx6SWTBrzHN1PeqkdFBgkaqCwFOt5sqqZLsGGeuYFBtItHFoCYVX3Qed3enZsXqMzSWBlJrVFmIQ8D6Mt0fG-DhQL03AQpBOyBJxG40r7kjU' },
+        smartwatch: { title: 'Apex Titanium Watch', cat: 'Wearables', price: '$329.00', stock: '9 in stock · Ships today', rating: '4.8', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC6rOIe_dYrnyvkxle3Bpc-HjFoSxGwwCQ4Oinqjr7dqyNYYjLjObJdx-HcpgT-rPb8Aff28GXf0LYQbLRFqoWt8mhc9RZPaNW5vFizNJL_1LXUgGD_VXEdZJaBolKPuXrgcZwAVBn-1NX9kVWI1EHa2n66RT7Xc-DGvbcymI2kOsZtDr9F3KY1s7m6QTMCwmX8-4CLYxa-dndKOTthPkJSLATyL7kBBJkT9kgkU7r7YQUoYhFzP9GCvII' },
+        speaker: { title: 'Sonic Mini Speaker', cat: 'Audio', price: '$99.00', stock: '12 in stock · Ships today', rating: '4.7', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA25dXdAa4AXKkQcQKHlAZaHz7mIXbU_g1lN6sQjxBt88bi957qn7qCjWvC3YAH4oiL-BM71tuscZtodPmyRfkD3fX5mFg_9Q_TiZ0-5pfD1O_b2FUbSstJZ6DLMebjAP6auir5nX3Sjz4IWCBD4L6ZlrR750q2qaFzTL2uGZ0wPA7k8BUl8nXkj2EM6A6IzPJwE9zijk9CjD8DJXD8g23yKrE41rgNWZ_owTf-C-75X1FM4OED' },
+        keyboard: { title: 'KeyCraft 65 Wireless', cat: 'Workspace', price: '$159.00', stock: '4 left · Order soon', rating: '4.9', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCG5ibb3GSV6ICBzhl9OBwuxLEkx3lwWoCDmgUvhRlhSFXheqQralH0DesCzJMzQ7LNePb4WGtB0ul2L8QiHfx9w28EY4wGiEehd_gcrq9M5VnlqhEzfBs3yaZCG9PRI8RNL9urs3WXgqtdoMilF-W3av4Vxk-ofLiA3bzy6YgPHUAP2pET1ALQCQ9PxoUaZFcfL9eiTD4hRv3ExhJcA-j_jdxqI1Y8DwaKG0jEHwPLHampmf3T9kcY' },
+        earbuds: { title: 'AeroBuds Pro 2', cat: 'Audio', price: '$149.00', stock: '24 in stock · Ships today', rating: '4.7', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCmdlk0TYcgFbXwRNFbcAzDmNkxY7p89K-bZvc97ArkM-sRocaUBEphL7sJzLUoSmGI3Njvk0zcwGJkWxnOTORBiIKKymhfpfdQM4izL7djl6BG2BrK5X3NFheH7uQqHGybgJ2Jy7YEbW6Ug1Cwxe1dhu4_6vPRSsQyCLDMffwS1tc_RQrCx4dMI64xQRxnqqjmbCg64SKRQEaoM6oT2nH2eJYbUjWq5932rymIxFQKoomtrp3zOA' },
+        lamp: { title: 'Halo Desk Lamp', cat: 'Workspace', price: '$89.00', stock: '15 in stock · Ships today', rating: '4.6', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9C6paDO8baFuW1gukTvjxDHTfGm7moJSP2XoYFYSIF5r7IMljFEzvEhxp1OQwZmfntA2bfRa_YDQ7EP59F9EQV1_FZZvDEentTFmWPVnk7mlUzI1dOksTmfTq5zr_5IWzH-xjpI-dXLlLR_hn2pj_Sm4FmdN8Mtq-Ww8X8Dlp5NvwqeTnrWI1QkqnJcd2BpitrmVBvwW0xiLCaLtlTvsC6Af07cjvmuIdtEZ1kNWjvsSLeQ' },
+        backpack: { title: 'Nomad Tech Pack', cat: 'Carry', price: '$135.00', stock: '7 in stock · Ships today', rating: '4.8', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCe2amK2SmnaTuN3evpTNdXj0NXe-QIM6C8zlwzR_RXfLR5rM8E2e_t8jBUb2jEuTkccRjk5XmiheamXwaOoIJeCVUimObXCEGHrbiZWMuFMm5iKf6diY6A4NaiDoMP7qwXbyFVwIcxfhU-Oro9FnZZkt-RD4dss5U2qTFzthV1RX3nMqsLSvWBQ3hYMsjVtnnBsVjt9hALGMAe_67iDX95dgAYAKQvuzeDes194XbaVBrXqEzJmHPu' },
+        bottle: { title: 'HydroFlask Matte 24oz', cat: 'Carry', price: '$42.00', stock: '31 in stock · Ships today', rating: '4.5', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAbbjpwVBpuwqeWdzBw7uSW9HWj9UO8aoPuRBjlKB8pa_itY0Qn_3Z1ZYRdWn6BxTbwK-uBqbV-RXbWzgdrVHftplYo5Ys58siT3PKFtvJtrQ99sqCixAtAf8Pv6OaJ5s4SPh5J68hkri8xYRrWUtBtA5O7VsEQYAfFPGilZI5Yc-memIpsZgpAwKaS9Y4KqKwq6BR5X-Pg2YaoD_bP3Clsgy9xvlGAoO9CBBNhsV62RFbWGHts' },
+        mouse: { title: 'Glide Pro Mouse', cat: 'Workspace', price: '$79.00', stock: '3 left · Order soon', rating: '4.8', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCc8mPNpabkRW34o1OQKFs-VS5BY4fcv51ADZ--0fcXNUiLomDLFV2IKXqSm86-wWNfKTjCGi60CBIWzkq2XXHy-cDNUGSplbgQ2kNi3sTPZCh2osjOo-zvbWzUn-XhVPyUjZ_ef2kX7Z0w3MZwpRveBGv4mb9ULgGV9pmfHgxSYiZfwm3DQ1JLUHWaFHrmpSRk6vV1wUm9syeuMA2JGw-Cl85cFxQfYIrf0vFf3uyPki3T5Q' },
+        charger: { title: 'Volt 3-in-1 Dock', cat: 'Power', price: '$119.00', stock: '19 in stock · Ships today', rating: '4.9', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmhzq0zXx1E4fgUe-dH4KGDXjoR5et4EnhNtHpBtPsKAxcOEXFqK1O-pgf5vpeRzRGYuulUQHaDbgi5-_2hMf3GInwNECh735FGXDpV7byepdzshj5cz2Mskdob7_q-e3ftNqqDXVnrtsKWX242BLn98l1ovVJbCTyk3Di27LICXfZJCoJxXFKsb60CS1Mb4lg15lGef5OzIlNR7p0ntyL_9aWDn8FL1pgFPnrXWV4z9ZYDNPWLg' }
+      };
+
+      const id = new URLSearchParams(window.location.search).get('id');
+      if (id && catalog[id]) {
+        const p = catalog[id];
+        document.getElementById('prod-title').textContent = p.title;
+        document.getElementById('prod-category').textContent = p.cat;
+        document.getElementById('prod-price').textContent = p.price;
+        document.getElementById('prod-stock').textContent = p.stock;
+        document.getElementById('prod-rating').textContent = p.rating;
+        document.getElementById('main-image').src = p.img;
+        document.getElementById('main-image').alt = p.title;
+      }
+
+      const mainImg = document.getElementById('main-image');
+      const thumbs = document.querySelectorAll('.thumb-btn');
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mainImg.src = btn.dataset.src;
+          thumbs.forEach((b) => {
+            b.className = 'thumb-btn rounded-md overflow-hidden border border-dark-outline-variant aspect-square bg-dark-surface-container';
+          });
+          btn.className = 'thumb-btn rounded-md overflow-hidden border-2 border-brand-orange aspect-square bg-dark-surface-container';
+        });
+      });
+
+      let qty = 1;
+      const qtyVal = document.getElementById('qty-val');
+      document.getElementById('qty-inc').addEventListener('click', () => { qty = Math.min(10, qty + 1); qtyVal.textContent = qty; });
+      document.getElementById('qty-dec').addEventListener('click', () => { qty = Math.max(1, qty - 1); qtyVal.textContent = qty; });
+
+      const favIcon = document.getElementById('fav-icon');
+      const favBanner = document.getElementById('fav-banner');
+      const favBannerText = document.getElementById('fav-banner-text');
+      const currentId = (id && catalog[id]) ? id : 'headphones';
+      const FAV_KEY = 'buysmart_favorites';
+
+      function readFavs() {
+        try {
+          const raw = localStorage.getItem(FAV_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return ['headphones', 'smartwatch', 'keyboard'];
+      }
+
+      function writeFavs(ids) {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify(ids));
+        } catch (e) {}
+      }
+
+      let favList = readFavs();
+      let faved = favList.includes(currentId);
+      favIcon.style.fontVariationSettings = faved ? "'FILL' 1" : "'FILL' 0";
+      favIcon.classList.toggle('text-brand-orange', faved);
+
+      document.getElementById('fav-btn').addEventListener('click', () => {
+        favList = readFavs();
+        if (favList.includes(currentId)) {
+          favList = favList.filter((item) => item !== currentId);
+          faved = false;
+          favBannerText.textContent = 'Removed from Favorites';
+        } else {
+          favList.unshift(currentId);
+          faved = true;
+          favBannerText.textContent = 'Saved to Favorite Products';
+        }
+        writeFavs(favList);
+        favIcon.style.fontVariationSettings = faved ? "'FILL' 1" : "'FILL' 0";
+        favIcon.classList.toggle('text-brand-orange', faved);
+        favBanner.hidden = false;
+      });
+
+      const cartLabel = document.getElementById('cart-btn-label');
+      document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+        cartLabel.textContent = 'Added (' + qty + ')';
+        setTimeout(() => { cartLabel.textContent = 'Add to Cart'; }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>
