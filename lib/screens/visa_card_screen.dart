@@ -12,26 +12,48 @@ import '../widgets/common.dart';
 import '../widgets/forms.dart';
 import '../widgets/shop_page.dart';
 
+/// Saved cards, and the form to register or update one.
 class VisaCardScreen extends StatefulWidget {
   const VisaCardScreen({super.key});
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<VisaCardScreen> createState() => _VisaCardScreenState();
 }
 
+/// Holds the card form and which card is being updated.
 class _VisaCardScreenState extends State<VisaCardScreen> {
+  /// Used to check all fields together.
   final _form = GlobalKey<FormState>();
+
+  /// Finds the form's box, to scroll to it.
+  final _formCard = GlobalKey();
+
+  /// Typed name on the card.
   final _holder = TextEditingController();
+
+  /// Typed card number.
   final _number = TextEditingController();
+
+  /// Typed expiry date.
   final _expiry = TextEditingController();
+
+  /// Typed security code.
   final _cvv = TextEditingController();
+
+  /// Typed billing ZIP; checked but not saved.
   final _zip = TextEditingController();
 
   /// The saved card being updated, or null when registering a new one.
   PaymentCard? _editing;
+
+  /// Whether the card becomes the default when saved.
   bool _makeDefault = true;
+
+  /// Success message, or null.
   String? _saved;
 
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     for (final controller in [_holder, _number, _expiry, _cvv, _zip]) {
@@ -40,6 +62,7 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
     super.dispose();
   }
 
+  /// Switches to updating [card], or to a new card when null.
   void _setMode(PaymentCard? card) {
     _form.currentState?.reset();
     setState(() {
@@ -58,6 +81,13 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
     });
   }
 
+  /// Opens [card] in the form and scrolls down to it.
+  void _edit(PaymentCard card) {
+    _setMode(card);
+    scrollIntoView(_formCard);
+  }
+
+  /// Checks the form, saves the card and shows the success message.
   void _save() {
     if (!_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
@@ -80,6 +110,7 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
     });
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final cards = context.watch<ShopModel>().cards;
@@ -95,8 +126,8 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
       ),
       children: [
         if (saved != null) ...[
-          _SavedCards(cards: cards, editing: editing, onSelected: _setMode),
-          const SizedBox(height: Gap.xl),
+          _SavedCards(cards: cards, editing: editing, onSelected: _edit),
+          const SizedBox(height: Gap.lg),
           _ModeTabs(
             updateLabel: 'Update •••• ${(editing ?? saved).last4}',
             updating: editing != null,
@@ -121,34 +152,18 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
         ),
         const SizedBox(height: Gap.lg),
         if (_saved != null) ...[
-          Semantics(
-            liveRegion: true,
-            child: SurfaceCard(
-              radius: Radii.lg,
-              padding: const EdgeInsets.all(Gap.md),
-              border: const BorderSide(color: AppColors.success),
-              child: Row(
-                children: [
-                  const Icon(
-                    Symbols.check_circle,
-                    size: 20,
-                    color: AppColors.success,
-                  ),
-                  const SizedBox(width: Gap.sm),
-                  Expanded(child: Text(_saved!, style: AppText.bodyMd)),
-                ],
-              ),
-            ),
-          ),
+          SuccessBanner(_saved!),
           const SizedBox(height: Gap.lg),
         ],
         SurfaceCard(
+          key: _formCard,
           child: Form(key: _form, child: _fields(editing)),
         ),
       ],
     );
   }
 
+  /// Builds the card form.
   Widget _fields(PaymentCard? editing) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -222,7 +237,7 @@ class _VisaCardScreenState extends State<VisaCardScreen> {
         LabeledField(
           label: 'Billing ZIP Code',
           controller: _zip,
-          hint: '94107',
+          hint: 'T2N3L3',
           mono: true,
           keyboardType: TextInputType.text,
           capitalization: TextCapitalization.characters,
@@ -272,10 +287,16 @@ class _SavedCards extends StatelessWidget {
     required this.onSelected,
   });
 
+  /// The cards to list, default first.
   final List<PaymentCard> cards;
+
+  /// The card being updated, which is highlighted.
   final PaymentCard? editing;
+
+  /// Receives the tapped card.
   final ValueChanged<PaymentCard> onSelected;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -283,10 +304,10 @@ class _SavedCards extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Saved Cards', style: AppText.titleLg)),
+            Expanded(child: Text('Saved Visa Cards', style: AppText.titleLg)),
             Text(
               countLabel(cards.length, 'card'),
-              style: AppText.monoSm.tint(AppColors.onSurfaceVariant),
+              style: AppText.monoSm.tint(AppColors.orange),
             ),
           ],
         ),
@@ -299,49 +320,53 @@ class _SavedCards extends StatelessWidget {
     );
   }
 
+  /// Draws one card.
   Widget _tile(PaymentCard card, {required bool isDefault}) {
-    final selected = card.last4 == editing?.last4;
+    final accent = isDefault ? AppColors.orange : AppColors.onSurfaceVariant;
     return Semantics(
       button: true,
-      selected: selected,
+      selected: card.last4 == editing?.last4,
       child: SurfaceCard(
-        radius: Radii.lg,
         padding: const EdgeInsets.all(Gap.md),
         border: BorderSide(
-          color: selected ? AppColors.orange : AppColors.outlineVariant,
+          color: isDefault ? AppColors.orange : AppColors.outlineVariant,
         ),
         onTap: () => onSelected(card),
         child: Row(
           children: [
-            const Icon(Symbols.credit_card, size: 24, color: AppColors.orange),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceHigh,
+                borderRadius: BorderRadius.circular(Radii.base),
+                border: Border.all(color: AppColors.outlineVariant),
+              ),
+              child: Icon(Symbols.credit_card, size: 18, color: accent),
+            ),
             const SizedBox(width: Gap.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(card.label, style: AppText.titleMd),
+                  Wrap(
+                    spacing: Gap.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(card.label, style: AppText.monoMd),
+                      if (isDefault) const _DefaultPill(),
+                    ],
+                  ),
                   Text(
-                    '${card.holder} · Expires ${card.expiry}',
+                    '${card.holder} · Exp ${card.expiry}',
                     style: AppText.bodySm.tint(AppColors.onSurfaceVariant),
                   ),
                 ],
               ),
             ),
-            if (isDefault) ...[
-              const SizedBox(width: Gap.sm),
-              const InfoChip(
-                'Default',
-                mono: false,
-                color: AppColors.success,
-                borderColor: AppColors.success,
-              ),
-            ],
             const SizedBox(width: Gap.sm),
-            const Icon(
-              Symbols.chevron_right,
-              size: 24,
-              color: AppColors.onSurfaceVariant,
-            ),
+            // The whole card is the button; this shows what a tap does.
+            const InfoChip('Edit', mono: false, color: AppColors.white),
           ],
         ),
       ),
@@ -349,6 +374,25 @@ class _SavedCards extends StatelessWidget {
   }
 }
 
+/// Small orange label on the default card.
+class _DefaultPill extends StatelessWidget {
+  const _DefaultPill();
+
+  /// Draws this widget.
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 2),
+      decoration: const ShapeDecoration(
+        color: AppColors.surfaceHigh,
+        shape: StadiumBorder(side: BorderSide(color: AppColors.orange)),
+      ),
+      child: Text('Default', style: AppText.labelSm.tint(AppColors.orange)),
+    );
+  }
+}
+
+/// The Register and Update tabs.
 class _ModeTabs extends StatelessWidget {
   const _ModeTabs({
     required this.updateLabel,
@@ -357,13 +401,22 @@ class _ModeTabs extends StatelessWidget {
     required this.onUpdate,
   });
 
+  /// Text on the Update tab.
   final String updateLabel;
+
+  /// Whether the Update tab is selected.
   final bool updating;
+
+  /// Runs when Register is tapped.
   final VoidCallback onRegister;
+
+  /// Runs when Update is tapped.
   final VoidCallback onUpdate;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
+    // Draws one tab.
     Widget tab(String label, bool selected, VoidCallback onTap) => Expanded(
       child: Semantics(
         selected: selected,
@@ -404,6 +457,7 @@ class _ModeTabs extends StatelessWidget {
   }
 }
 
+/// Picture of the card, updated while typing.
 class _CardPreview extends StatelessWidget {
   const _CardPreview({
     required this.badge,
@@ -412,11 +466,19 @@ class _CardPreview extends StatelessWidget {
     required this.expiry,
   });
 
+  /// Says whether the card is new or saved.
   final String badge;
+
+  /// Card number to show.
   final String number;
+
+  /// Name to show.
   final String holder;
+
+  /// Expiry date to show.
   final String expiry;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final caption = AppText.bodySm.tint(AppColors.onSurfaceVariant);

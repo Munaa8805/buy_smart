@@ -1,76 +1,94 @@
-enum ProductCategory {
-  audio('Audio'),
-  wearables('Wearables'),
-  workspace('Workspace'),
-  carry('Carry'),
-  power('Power');
-
-  const ProductCategory(this.label);
-  final String label;
-
-  static ProductCategory? fromLabel(String? label) {
-    for (final category in values) {
-      if (category.label == label) return category;
-    }
-    return null;
-  }
-}
-
 /// A limited-time price shown in the home carousel and charged at checkout.
 class Deal {
-  const Deal({
-    required this.priceCents,
-    required this.percentOff,
-    required this.campaign,
-  });
+  const Deal({required this.priceCents, required this.percentOff});
 
+  /// The sale price, which is what the customer pays.
   final int priceCents;
+
+  /// The number on the discount tag.
   final int percentOff;
-  final String campaign;
 }
 
+/// One item in the store.
 class Product {
   const Product({
     required this.id,
+    required this.serverId,
     required this.name,
+    required this.brand,
     required this.category,
     required this.listPriceCents,
     required this.stock,
     required this.rating,
     required this.reviewCount,
-    required this.variant,
     required this.overview,
     required this.specs,
+    required this.images,
+    this.shipsToday = false,
     this.deal,
-    this.isNew = false,
-    this.isFeatured = false,
-    this.extraImages = const [],
   });
 
+  /// Unique code (the SKU), such as `AUD-PULSE-ANC`.
   final String id;
+
+  /// The server's own id, used in requests about this product.
+  final String serverId;
+
+  /// The title shown on screen.
   final String name;
-  final ProductCategory category;
+
+  /// Who makes it.
+  final String brand;
+
+  /// The group it belongs to, such as `Audio`.
+  final String category;
+
+  /// The normal price, in cents.
   final int listPriceCents;
+
+  /// Units available.
   final int stock;
+
+  /// Whether an order placed today is sent today.
+  final bool shipsToday;
+
+  /// Average score out of 5; only meaningful when there are reviews.
   final double rating;
+
+  /// Number of reviews.
   final int reviewCount;
-  final String variant;
+
+  /// The description on the details page.
   final String overview;
+
+  /// Details table, such as `Weight` to `254 g`.
   final Map<String, String> specs;
+
+  /// The current deal, or null.
   final Deal? deal;
-  final bool isNew;
-  final bool isFeatured;
-  final List<String> extraImages;
+
+  /// Web addresses of the photos, main photo first.
+  final List<String> images;
 
   /// What the customer pays today.
   int get priceCents => deal?.priceCents ?? listPriceCents;
 
-  String get image => 'assets/images/$id.jpg';
-  List<String> get gallery => [image, ...extraImages];
+  /// The main photo; empty when there is none.
+  String get image => images.firstOrNull ?? '';
 
+  /// Whether none are left.
+  bool get isSoldOut => stock <= 0;
+
+  /// True when fewer than 5 are left.
   bool get isLowStock => stock < 5;
-  String get stockLabel => isLowStock ? '$stock left' : '$stock in stock';
+
+  /// `Sold out`, `4 left` or `18 in stock`.
+  String get stockLabel => isSoldOut
+      ? 'Sold out'
+      : isLowStock
+      ? '$stock left'
+      : '$stock in stock';
 
   /// Most units one order may contain.
-  int get maxQuantity => stock < 10 ? stock : 10;
+  int get maxQuantity => stock.clamp(0, 10);
 }

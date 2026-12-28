@@ -12,10 +12,16 @@ class FillPage extends StatelessWidget {
     required this.bottom,
   });
 
+  /// Content at the top edge.
   final Widget top;
+
+  /// Content in the centre.
   final Widget middle;
+
+  /// Content at the bottom edge.
   final Widget bottom;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

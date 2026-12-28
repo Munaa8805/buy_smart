@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../format.dart';
 import '../models/product.dart';
 import '../state/shop_model.dart';
 import '../theme/app_theme.dart';
@@ -10,19 +11,27 @@ import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/shop_page.dart';
 
+/// One product: photos, price, description and Add to Cart.
 class ProductDetailsScreen extends StatefulWidget {
   const ProductDetailsScreen({super.key, required this.productId});
 
+  /// Id of the product to show.
   final String productId;
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
 }
 
+/// Remembers the chosen photo and quantity.
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  /// Index of the photo showing.
   int _image = 0;
+
+  /// Units to add to the cart.
   int _quantity = 1;
 
+  /// Saves or removes the favorite and shows a message.
   void _toggleFavorite(ShopModel shop, Product product) {
     final saved = shop.toggleFavorite(product);
     showMessage(
@@ -37,6 +46,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
+  /// Adds to the cart and says so if the limit was reached.
   void _addToCart(ShopModel shop, Product product) {
     final added = shop.addToCart(product, _quantity);
     showMessage(
@@ -55,6 +65,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final shop = context.watch<ShopModel>();
@@ -99,7 +110,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ),
       children: [
         _Gallery(
-          images: product.gallery,
+          images: product.images,
           selected: _image,
           productName: product.name,
           onSelected: (index) => setState(() => _image = index),
@@ -108,14 +119,19 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         Row(
           children: [
             Text(
-              product.category.label,
+              product.category,
               style: AppText.labelMd.tint(AppColors.orange),
             ),
             const SizedBox(width: Gap.sm),
             Expanded(
               child: Align(
                 alignment: Alignment.centerRight,
-                child: StockText(product, suffix: ' · Ships today'),
+                child: StockText(
+                  product,
+                  suffix: product.shipsToday && !product.isSoldOut
+                      ? ' · Ships today'
+                      : '',
+                ),
               ),
             ),
           ],
@@ -145,10 +161,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 children: [
                   const Icon(Symbols.star, size: 14, color: AppColors.orange),
                   const SizedBox(width: Gap.xs),
-                  Text('${product.rating}', style: AppText.labelMd),
-                  const SizedBox(width: Gap.xs),
+                  if (product.reviewCount > 0) ...[
+                    Text(
+                      product.rating.toStringAsFixed(1),
+                      style: AppText.labelMd,
+                    ),
+                    const SizedBox(width: Gap.xs),
+                  ],
                   Text(
-                    '(${product.reviewCount} reviews)',
+                    product.reviewCount > 0
+                        ? '(${countLabel(product.reviewCount, 'review')})'
+                        : 'No reviews yet',
                     style: AppText.bodySm.tint(muted),
                   ),
                 ],
@@ -161,8 +184,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         const SizedBox(height: Gap.sm),
         Text(product.overview, style: AppText.bodyMd.tint(muted)),
         const SizedBox(height: Gap.xl),
-        _Specifications(product.specs),
-        const SizedBox(height: Gap.xl),
+        if (product.specs.isNotEmpty) ...[
+          _Specifications(product.specs),
+          const SizedBox(height: Gap.xl),
+        ],
         Row(
           children: [
             QuantityStepper(
@@ -174,9 +199,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             const SizedBox(width: Gap.md),
             Expanded(
               child: PillButton(
-                label: 'Add to Cart',
+                label: product.isSoldOut ? 'Sold Out' : 'Add to Cart',
                 leading: Symbols.shopping_bag,
-                onPressed: () => _addToCart(shop, product),
+                onPressed: product.isSoldOut
+                    ? null
+                    : () => _addToCart(shop, product),
               ),
             ),
           ],
@@ -186,6 +213,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 }
 
+/// A large photo with small photos below to choose from.
 class _Gallery extends StatelessWidget {
   const _Gallery({
     required this.images,
@@ -194,11 +222,19 @@ class _Gallery extends StatelessWidget {
     required this.onSelected,
   });
 
+  /// Web addresses of the photos.
   final List<String> images;
+
+  /// Index of the large photo.
   final int selected;
+
+  /// Read by screen readers for the large photo.
   final String productName;
+
+  /// Receives the index of the tapped photo.
   final ValueChanged<int> onSelected;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -211,12 +247,10 @@ class _Gallery extends StatelessWidget {
               padding: EdgeInsets.zero,
               child: AnimatedSwitcher(
                 duration: Motion.surfaceEnter,
-                child: Image.asset(
-                  images[selected],
+                child: ProductImage(
+                  images.isEmpty ? '' : images[selected],
                   key: ValueKey(selected),
-                  width: double.infinity,
-                  height: double.infinity,
-                  fit: BoxFit.cover,
+                  size: 480,
                   semanticLabel: productName,
                 ),
               ),
@@ -244,6 +278,7 @@ class _Gallery extends StatelessWidget {
                             duration: Motion.stateChange,
                             clipBehavior: Clip.antiAlias,
                             decoration: BoxDecoration(
+                              color: AppColors.surfaceContainer,
                               borderRadius: BorderRadius.circular(Radii.md),
                             ),
                             foregroundDecoration: BoxDecoration(
@@ -255,12 +290,7 @@ class _Gallery extends StatelessWidget {
                                     : AppColors.outlineVariant,
                               ),
                             ),
-                            child: Image.asset(
-                              images[i],
-                              fit: BoxFit.cover,
-                              cacheWidth: 300,
-                              excludeFromSemantics: true,
-                            ),
+                            child: ProductImage(images[i], size: 120),
                           ),
                         ),
                       ),
@@ -275,14 +305,18 @@ class _Gallery extends StatelessWidget {
   }
 }
 
+/// The product's details in two columns.
 class _Specifications extends StatelessWidget {
   const _Specifications(this.specs);
 
+  /// Names and values to show.
   final Map<String, String> specs;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final entries = specs.entries.toList();
+    // Draws one name and its value.
     Widget cell(MapEntry<String, String> spec) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

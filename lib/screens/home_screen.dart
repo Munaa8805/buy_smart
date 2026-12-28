@@ -13,48 +13,64 @@ import '../widgets/product_card.dart';
 import '../widgets/search_field.dart';
 import '../widgets/shop_page.dart';
 
+/// Icons for the categories known today. New ones get a general icon.
 const _categoryIcons = {
-  ProductCategory.audio: Symbols.headphones,
-  ProductCategory.wearables: Symbols.watch,
-  ProductCategory.workspace: Symbols.keyboard,
-  ProductCategory.carry: Symbols.backpack,
-  ProductCategory.power: Symbols.battery_charging_full,
+  'Accessories': Symbols.keyboard,
+  'Audio': Symbols.headphones,
+  'Laptops': Symbols.laptop_mac,
+  'Phones': Symbols.smartphone,
+  'Smart Home': Symbols.home_iot_device,
+  'Tablets': Symbols.tablet_mac,
+  'Wearables': Symbols.watch,
 };
 
+/// The Home tab: search, deals, categories and highlights.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
+/// Holds the text in the search box.
 class _HomeScreenState extends State<HomeScreen> {
+  /// Text in the search box.
   final _search = TextEditingController();
 
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     _search.dispose();
     super.dispose();
   }
 
+  /// Opens Products, with a search or category if [query] has one.
   void _openProducts([Map<String, String>? query]) =>
       context.go(Uri(path: '/products', queryParameters: query).toString());
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    final products = context.read<ShopModel>().products;
-    final deals = [
-      for (final campaign in const ['Winter Drop', 'Desk Setup', 'Flash Sale'])
-        ...products.where((p) => p.deal?.campaign == campaign),
-    ];
-    final featured = products.where((p) => p.isFeatured).toList();
-    final fresh = products.where((p) => p.isNew).toList();
+    final shop = context.read<ShopModel>();
+    final products = shop.products;
+    final categories = shop.categories;
+    final deals = shop.deals.take(5).toList();
+    // Products for the "Featured Products" grid.
+    final featured = shop.topRated.take(4).toList();
+    // The newest products, for the "Special Products" row.
+    final fresh = products
+        .where((p) => !p.isSoldOut && !featured.contains(p))
+        .take(6)
+        .toList();
     const inset = EdgeInsets.symmetric(horizontal: Gap.lg);
 
+    // Adds the page's side padding around a section.
     Widget box(Widget child, {EdgeInsets padding = inset}) => SliverPadding(
       padding: padding,
       sliver: SliverToBoxAdapter(child: child),
     );
+    // Empty space between sections.
     Widget gap(double height) =>
         SliverToBoxAdapter(child: SizedBox(height: height));
 
@@ -74,8 +90,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         gap(Gap.xl),
-        box(_DealCarousel(deals), padding: EdgeInsets.zero),
-        gap(Gap.lg),
+        if (deals.isNotEmpty) ...[
+          box(_DealCarousel(deals), padding: EdgeInsets.zero),
+          gap(Gap.lg),
+        ],
         box(
           SectionHeader(
             'Categories',
@@ -90,13 +108,13 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               spacing: Gap.sm,
               children: [
-                for (final category in ProductCategory.values)
+                for (final category in categories)
                   FilterPill(
-                    label: category.label,
-                    icon: _categoryIcons[category],
-                    selected: category == ProductCategory.audio,
+                    label: category,
+                    icon: _categoryIcons[category] ?? Symbols.category,
+                    selected: category == categories.first,
                     selectedColor: AppColors.white,
-                    onPressed: () => _openProducts({'cat': category.label}),
+                    onPressed: () => _openProducts({'cat': category}),
                   ),
               ],
             ),
@@ -132,8 +150,10 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: inset,
               itemCount: fresh.length,
               separatorBuilder: (_, _) => const SizedBox(width: Gap.md),
-              itemBuilder: (_, index) =>
-                  SizedBox(width: 176, child: ProductCard(fresh[index])),
+              itemBuilder: (_, index) => SizedBox(
+                width: 176,
+                child: ProductCard(fresh[index], isNew: true),
+              ),
             ),
           ),
           padding: EdgeInsets.zero,
@@ -144,27 +164,37 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+/// Swipeable deals with dots below.
 class _DealCarousel extends StatefulWidget {
   const _DealCarousel(this.products);
 
+  /// The products on sale.
   final List<Product> products;
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<_DealCarousel> createState() => _DealCarouselState();
 }
 
+/// Remembers which deal is showing.
 class _DealCarouselState extends State<_DealCarousel> {
+  /// Moves the pages; the next deal is partly visible.
   final _controller = PageController(viewportFraction: 0.88);
+
+  /// Index of the deal showing, used for the dots.
   int _page = 0;
 
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
+    // The phone's text-size setting, so larger text still fits.
     final scaler = MediaQuery.textScalerOf(context);
     return Column(
       children: [
@@ -211,15 +241,21 @@ class _DealCarouselState extends State<_DealCarousel> {
   }
 }
 
+/// One deal in the carousel.
 class _DealBanner extends StatelessWidget {
   const _DealBanner(this.product, {required this.primary});
 
+  /// The product on sale.
   final Product product;
+
+  /// Whether the button is orange instead of white.
   final bool primary;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final deal = product.deal!;
+    // Opens the product's page.
     void open() => context.push('/product/${product.id}');
 
     return SurfaceCard(
@@ -237,7 +273,7 @@ class _DealBanner extends StatelessWidget {
                     const SizedBox(width: Gap.sm),
                     Expanded(
                       child: Text(
-                        deal.campaign,
+                        product.brand,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.labelSm.tint(AppColors.onSurfaceVariant),

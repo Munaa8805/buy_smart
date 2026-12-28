@@ -141,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
 </head>
-<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased" data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
   <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Contextual Header -->
@@ -155,6 +155,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Main Content -->
     <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Saved Visa Cards List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Saved Visa cards">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Saved Visa Cards</h2>
+          <span id="visa-count-badge" class="font-mono text-mono-sm text-brand-orange tabular-nums" data-design-text-token="mono-sm">2 cards</span>
+        </div>
+
+        <div id="visa-card-list" class="flex flex-col gap-gutter-sm">
+          <!-- Saved Card 1 (Default) -->
+          <article data-last4="4829" data-holder="Alex Mercer" data-expiry="09/28" data-zip="94107" data-default="true" class="visa-list-item rounded-xl bg-dark-surface-container border border-brand-orange p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-brand-orange inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-title-md text-brand-white tabular-nums" data-design-text-token="title-md">Visa •••• 4829</span>
+                  <span class="default-pill px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-brand-orange text-brand-orange font-label text-label-sm shrink-0" data-design-text-token="label-sm">Default</span>
+                </div>
+                <span class="card-meta font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Alex Mercer · Exp 09/28</span>
+              </div>
+            </div>
+            <button type="button" class="edit-visa-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-white hover:border-brand-orange font-label text-label-sm transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-sm">Edit</span>
+            </button>
+          </article>
+
+          <!-- Saved Card 2 -->
+          <article data-last4="1094" data-holder="Alex Mercer" data-expiry="04/27" data-zip="94107" data-default="false" class="visa-list-item rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-title-md text-brand-white tabular-nums" data-design-text-token="title-md">Visa •••• 1094</span>
+                </div>
+                <span class="card-meta font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Alex Mercer · Exp 04/27</span>
+              </div>
+            </div>
+            <button type="button" class="edit-visa-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-white hover:border-brand-orange font-label text-label-sm transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-sm">Edit</span>
+            </button>
+          </article>
+        </div>
+      </section>
 
       <!-- Mode Switcher: Register New vs Update Saved -->
       <section class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant" role="tablist" aria-label="Card action mode">
@@ -191,8 +238,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Save Confirmation Banner -->
-      <div id="visa-saved-banner" hidden class="rounded-lg bg-dark-surface-container border border-success p-gutter-md flex items-center gap-gutter-sm">
-        <span class="material-symbols-outlined text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      <div id="visa-saved-banner" hidden="" class="rounded-lg bg-dark-surface-container border border-success p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-success" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
         <span id="visa-saved-text" class="font-body text-body-sm text-brand-white" data-design-text-token="body-sm">Visa card registered to your account.</span>
       </div>
 
@@ -206,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Cardholder Name -->
         <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Cardholder Name</span>
-          <input id="card-holder" type="text" placeholder="Alex Mercer" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+          <input id="card-holder" type="text" placeholder="Alex Mercer" required="" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
         </label>
 
         <!-- Visa Card Number -->
@@ -214,7 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Visa Card Number</span>
           <div class="relative flex items-center">
             <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">credit_card</span>
-            <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4532 0000 0000 4829" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+            <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4532 0000 0000 4829" required="" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
           </div>
         </label>
 
@@ -222,18 +269,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-2 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Expiry Date</span>
-            <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+            <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" required="" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">CVV</span>
-            <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+            <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" required="" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
           </label>
         </div>
 
         <!-- Billing ZIP -->
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Billing ZIP Code</span>
-          <input id="card-zip" type="text" inputmode="numeric" maxlength="10" placeholder="94107" required class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+          <input id="card-zip" type="text" inputmode="numeric" maxlength="10" placeholder="T2N3L3" required="" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
         </label>
 
         <!-- Default Payment Toggle -->
@@ -271,7 +318,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
       </a>
       <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-orange">
-        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
       </a>
     </nav>
@@ -298,8 +345,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const visaForm = document.getElementById('visa-form');
       const savedBanner = document.getElementById('visa-saved-banner');
       const savedText = document.getElementById('visa-saved-text');
+      const cardList = document.getElementById('visa-card-list');
+      const countBadge = document.getElementById('visa-count-badge');
 
       let currentMode = 'register';
+      let editingLast4 = '4829';
       const activeTabClasses = 'mode-tab-btn py-gutter-sm px-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md transition-colors duration-state-change';
       const inactiveTabClasses = 'mode-tab-btn py-gutter-sm px-gutter-md rounded-full text-dark-on-surface-variant hover:text-brand-white font-label text-label-md transition-colors duration-state-change';
 
@@ -313,6 +363,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         previewHolder.textContent = holderInput.value.trim() || 'Alex Mercer';
         previewExpiry.textContent = expiryInput.value.trim() || 'MM/YY';
+      }
+
+      function setMode(mode, cardData) {
+        currentMode = mode;
+        modeBtns.forEach((b) => {
+          const isSelected = b.getAttribute('data-mode') === mode;
+          b.setAttribute('aria-selected', String(isSelected));
+          b.className = isSelected ? activeTabClasses : inactiveTabClasses;
+        });
+        savedBanner.hidden = true;
+
+        if (mode === 'update') {
+          const data = cardData || { last4: '4829', holder: 'Alex Mercer', expiry: '09/28', zip: '94107' };
+          editingLast4 = data.last4;
+          formHeading.textContent = 'Update Visa •••• ' + data.last4;
+          submitLabel.textContent = 'Update Visa Card';
+          previewBadge.textContent = 'Saved Card';
+          holderInput.value = data.holder;
+          numberInput.value = '4532 8410 2290 ' + data.last4;
+          expiryInput.value = data.expiry;
+          cvvInput.value = '842';
+          zipInput.value = data.zip;
+        } else {
+          formHeading.textContent = 'Register Visa Details';
+          submitLabel.textContent = 'Register Visa Card';
+          previewBadge.textContent = 'New Card';
+          holderInput.value = '';
+          numberInput.value = '';
+          expiryInput.value = '';
+          cvvInput.value = '';
+          zipInput.value = '';
+        }
+        syncPreview();
+      }
+
+      function bindEditButtons() {
+        document.querySelectorAll('.edit-visa-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const item = btn.closest('.visa-list-item');
+            if (!item) return;
+            setMode('update', {
+              last4: item.getAttribute('data-last4') || '4829',
+              holder: item.getAttribute('data-holder') || 'Alex Mercer',
+              expiry: item.getAttribute('data-expiry') || '09/28',
+              zip: item.getAttribute('data-zip') || '94107'
+            });
+            visaForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          };
+        });
       }
 
       numberInput.addEventListener('input', () => {
@@ -335,34 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       modeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          currentMode = btn.getAttribute('data-mode');
-          modeBtns.forEach((b) => {
-            const isSelected = b === btn;
-            b.setAttribute('aria-selected', String(isSelected));
-            b.className = isSelected ? activeTabClasses : inactiveTabClasses;
-          });
-          savedBanner.hidden = true;
-
-          if (currentMode === 'update') {
-            formHeading.textContent = 'Update Visa •••• 4829';
-            submitLabel.textContent = 'Update Visa Card';
-            previewBadge.textContent = 'Saved Card';
-            holderInput.value = 'Alex Mercer';
-            numberInput.value = '4532 8410 2290 4829';
-            expiryInput.value = '09/28';
-            cvvInput.value = '842';
-            zipInput.value = '94107';
-          } else {
-            formHeading.textContent = 'Register Visa Details';
-            submitLabel.textContent = 'Register Visa Card';
-            previewBadge.textContent = 'New Card';
-            holderInput.value = '';
-            numberInput.value = '';
-            expiryInput.value = '';
-            cvvInput.value = '';
-            zipInput.value = '';
-          }
-          syncPreview();
+          setMode(btn.getAttribute('data-mode'));
         });
       });
 
@@ -383,14 +455,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           e.preventDefault();
           const digits = numberInput.value.replace(/\D/g, '');
           const last4 = digits.slice(-4) || '4829';
+          const holder = holderInput.value.trim() || 'Alex Mercer';
+          const expiry = expiryInput.value.trim() || '09/28';
+          const zip = zipInput.value.trim() || '94107';
+
+          if (currentMode === 'register' && cardList) {
+            const article = document.createElement('article');
+            article.setAttribute('data-last4', last4);
+            article.setAttribute('data-holder', holder);
+            article.setAttribute('data-expiry', expiry);
+            article.setAttribute('data-zip', zip);
+            article.className = 'visa-list-item rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md';
+            article.innerHTML =
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                '<span class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-brand-orange inline-flex items-center justify-center shrink-0">' +
+                  '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>' +
+                '</span>' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<div class="flex items-center gap-gutter-sm">' +
+                    '<span class="font-mono text-title-md text-brand-white tabular-nums" data-design-text-token="title-md">Visa •••• ' + last4 + '</span>' +
+                  '</div>' +
+                  '<span class="card-meta font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">' + holder + ' · Exp ' + expiry + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="edit-visa-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-white hover:border-brand-orange font-label text-label-sm transition-colors duration-state-change shrink-0">' +
+                '<span data-design-text-token="label-sm">Edit</span>' +
+              '</button>';
+            cardList.appendChild(article);
+            if (countBadge) {
+              const total = cardList.querySelectorAll('.visa-list-item').length;
+              countBadge.textContent = total + (total === 1 ? ' card' : ' cards');
+            }
+            bindEditButtons();
+          } else if (currentMode === 'update' && cardList) {
+            const existing = cardList.querySelector('[data-last4="' + editingLast4 + '"]');
+            if (existing) {
+              existing.setAttribute('data-holder', holder);
+              existing.setAttribute('data-expiry', expiry);
+              existing.setAttribute('data-zip', zip);
+              const meta = existing.querySelector('.card-meta');
+              if (meta) meta.textContent = holder + ' · Exp ' + expiry;
+            }
+          }
+
           savedText.textContent = currentMode === 'update'
             ? 'Visa •••• ' + last4 + ' details updated.'
             : 'Visa •••• ' + last4 + ' registered to your account.';
           savedBanner.hidden = false;
         });
       }
+
+      bindEditButtons();
     })();
   </script>
 
 
-</body></html>
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></html>

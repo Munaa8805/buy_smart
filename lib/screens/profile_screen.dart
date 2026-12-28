@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
-import '../data/sample_data.dart';
 import '../format.dart';
 import '../models/account.dart';
 import '../models/order.dart';
@@ -11,12 +10,13 @@ import '../state/shop_model.dart';
 import '../theme/app_theme.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
-import '../widgets/forms.dart';
 import '../widgets/shop_page.dart';
 
+/// The Profile tab: account, address, settings and help.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final shop = context.watch<ShopModel>();
@@ -28,6 +28,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  /// Content for people who aren't signed in.
   List<Widget> _guest(BuildContext context) => [
     EmptyState(
       icon: Symbols.person,
@@ -52,10 +53,11 @@ class ProfileScreen extends StatelessWidget {
     _MenuCard([_helpRow(context)]),
   ];
 
+  /// Content for signed-in shoppers.
   List<Widget> _account(BuildContext context, ShopModel shop, AppUser user) {
     final address = shop.address;
     final muted = AppColors.onSurfaceVariant;
-    final transit = shop.countOrders(OrderStatus.inTransit);
+    final active = shop.orders.where((order) => order.isActive).length;
     final delivered = shop.countOrders(OrderStatus.delivered);
 
     return [
@@ -82,14 +84,16 @@ class ProfileScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        address == null ? 'No address yet' : 'Home · Default',
+                        address == null
+                            ? 'No address yet'
+                            : '${address.label} · Default',
                         style: AppText.titleMd,
                       ),
                       const SizedBox(height: Gap.xs),
                       Text(
                         address == null
                             ? 'Add one to check out faster.'
-                            : '${address.streetLine}\n${address.city}',
+                            : '${address.streetLine}\n${address.cityLine}',
                         style: AppText.bodyMd.tint(muted),
                       ),
                     ],
@@ -101,7 +105,7 @@ class ProfileScreen extends StatelessWidget {
             SmallPill(
               label: address == null ? 'Add Address' : 'Edit Address',
               style: SmallPillStyle.tonal,
-              onPressed: () => editAddress(context, shop),
+              onPressed: () => context.push('/edit-profile'),
             ),
           ],
         ),
@@ -124,7 +128,7 @@ class ProfileScreen extends StatelessWidget {
         _MenuRow(
           icon: Symbols.receipt_long,
           title: 'Order History',
-          subtitle: '$transit in transit · $delivered delivered',
+          subtitle: '$active on the way · $delivered delivered',
           onTap: () => context.push('/orders'),
         ),
         _MenuRow(
@@ -157,6 +161,7 @@ class ProfileScreen extends StatelessWidget {
     ];
   }
 
+  /// The Help & Support row, which opens [_HelpSheet].
   Widget _helpRow(BuildContext context) => _MenuRow(
     icon: Symbols.help,
     iconColor: AppColors.onSurfaceVariant,
@@ -170,43 +175,20 @@ class ProfileScreen extends StatelessWidget {
   );
 }
 
+/// The shopper's photo, name and email, with a button to edit them.
 class _UserCard extends StatelessWidget {
   const _UserCard(this.user);
 
+  /// The shopper to show.
   final AppUser user;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    // The sample photo and membership belong to the demo shopper only.
-    final isDemo = user.email == demoUser.email;
     return SurfaceCard(
       child: Row(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            clipBehavior: Clip.antiAlias,
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceHigh,
-              shape: BoxShape.circle,
-            ),
-            foregroundDecoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.orange, width: 2),
-            ),
-            child: isDemo
-                ? Image.asset(
-                    'assets/images/avatar.jpg',
-                    fit: BoxFit.cover,
-                    cacheWidth: 200,
-                    excludeFromSemantics: true,
-                  )
-                : Text(
-                    user.name.characters.firstOrNull ?? '?',
-                    style: AppText.headlineLg.tint(AppColors.orange),
-                  ),
-          ),
+          UserAvatar(user, size: 64),
           const SizedBox(width: Gap.lg),
           Expanded(
             child: Column(
@@ -223,35 +205,36 @@ class _UserCard extends StatelessWidget {
                   user.email,
                   style: AppText.bodySm.tint(AppColors.onSurfaceVariant),
                 ),
+                if (user.phone.isNotEmpty)
+                  Text(
+                    user.phone,
+                    style: AppText.bodySm.tint(AppColors.onSurfaceVariant),
+                  ),
               ],
             ),
           ),
-          if (isDemo)
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Gap.md,
-                vertical: Gap.xs,
-              ),
-              decoration: const ShapeDecoration(
-                color: AppColors.white,
-                shape: StadiumBorder(),
-              ),
-              child: Text(
-                'Pro Member',
-                style: AppText.labelSm.tint(AppColors.onWhite),
-              ),
-            ),
+          const SizedBox(width: Gap.sm),
+          CircleIconButton(
+            icon: Symbols.edit,
+            label: 'Edit profile',
+            color: AppColors.orange,
+            size: 36,
+            onPressed: () => context.push('/edit-profile'),
+          ),
         ],
       ),
     );
   }
 }
 
+/// A box of menu rows with lines between them.
 class _MenuCard extends StatelessWidget {
   const _MenuCard(this.rows);
 
+  /// The rows to show.
   final List<Widget> rows;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
@@ -269,6 +252,7 @@ class _MenuCard extends StatelessWidget {
   }
 }
 
+/// One row in a menu.
 class _MenuRow extends StatelessWidget {
   const _MenuRow({
     required this.icon,
@@ -281,15 +265,31 @@ class _MenuRow extends StatelessWidget {
     this.onTap,
   });
 
+  /// Icon at the left side.
   final IconData icon;
+
+  /// Colour of the icon.
   final Color iconColor;
+
+  /// Text of the row.
   final String title;
+
+  /// Colour of the text.
   final Color titleColor;
+
+  /// Smaller text below the title.
   final String? subtitle;
+
+  /// Uses the number font for the subtitle.
   final bool monoSubtitle;
+
+  /// Widget at the right side; an arrow when null.
   final Widget? trailing;
+
+  /// Runs on a tap.
   final VoidCallback? onTap;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final subtitleStyle = monoSubtitle ? AppText.monoSm : AppText.bodySm;
@@ -334,9 +334,11 @@ class _MenuRow extends StatelessWidget {
   }
 }
 
+/// Common questions and answers.
 class _HelpSheet extends StatelessWidget {
   const _HelpSheet();
 
+  /// Each question and its answer.
   static final _answers = {
     'How much is delivery?':
         'Every order ships for a flat ${formatMoney(CartTotals.deliveryCents)}.',
@@ -346,6 +348,7 @@ class _HelpSheet extends StatelessWidget {
         'Only the cardholder, expiry date and last four digits are kept.',
   };
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(

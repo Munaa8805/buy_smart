@@ -13,14 +13,18 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/shop_page.dart';
 
+/// Delivery progress for one order.
 class TrackOrderScreen extends StatelessWidget {
   const TrackOrderScreen({super.key, required this.orderId});
 
+  /// Number of the order to show.
   final String orderId;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    final order = context.watch<ShopModel>().orderById(orderId);
+    final shop = context.watch<ShopModel>();
+    final order = shop.orderById(orderId);
     if (order == null) {
       return ShopPage.column(
         tab: ShopTab.profile,
@@ -29,7 +33,7 @@ class TrackOrderScreen extends StatelessWidget {
           EmptyState(
             icon: Symbols.local_shipping,
             title: 'Order Not Found',
-            message: 'There is no order #$orderId on this account.',
+            message: 'This order isn’t on your account.',
           ),
         ],
       );
@@ -41,10 +45,10 @@ class TrackOrderScreen extends StatelessWidget {
       header: TitleHeader(
         title: 'Track Order',
         fallback: '/orders',
-        trailing: InfoChip('#${order.id}'),
+        trailing: InfoChip('#${order.number}'),
       ),
       children: [
-        _Summary(order),
+        _Summary(order, paidWith: shop.paidWith(order)),
         const SizedBox(height: Gap.lg),
         _Timeline(order),
         const SizedBox(height: Gap.lg),
@@ -109,7 +113,7 @@ class TrackOrderScreen extends StatelessWidget {
               ],
               const HairLine(),
               AmountRow(
-                label: 'Total Paid (incl. delivery & tax)',
+                label: 'Items Total',
                 amount: formatMoney(order.totalCents),
                 labelStyle: AppText.bodySm.tint(muted),
                 amountStyle: AppText.monoLg.copyWith(
@@ -126,29 +130,39 @@ class TrackOrderScreen extends StatelessWidget {
   }
 }
 
+/// Status, progress bar and order number.
 class _Summary extends StatefulWidget {
-  const _Summary(this.order);
+  const _Summary(this.order, {required this.paidWith});
 
+  /// The order to show.
   final Order order;
 
+  /// Label of the card used, or null when it isn't known.
+  final String? paidWith;
+
+  /// Creates the state that holds this widget's changing data.
   @override
   State<_Summary> createState() => _SummaryState();
 }
 
+/// Remembers whether the order number was just copied.
 class _SummaryState extends State<_Summary> {
-  static const _stages = 4;
-
+  /// True for a moment after copying, to show "Copied".
   bool _copied = false;
+
+  /// Changes the button back to "Copy ID".
   Timer? _reset;
 
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     _reset?.cancel();
     super.dispose();
   }
 
+  /// Copies the full order number.
   Future<void> _copy() async {
-    await Clipboard.setData(ClipboardData(text: widget.order.trackingNumber));
+    await Clipboard.setData(ClipboardData(text: widget.order.id));
     if (!mounted) return;
     setState(() => _copied = true);
     _reset?.cancel();
@@ -157,11 +171,13 @@ class _SummaryState extends State<_Summary> {
     });
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final order = widget.order;
-    final delivered = order.status == OrderStatus.delivered;
-    final stage = delivered ? _stages : order.events.length;
+    final cancelled = order.status == OrderStatus.cancelled;
+    // How many parts of the progress bar are complete.
+    final stage = _path.indexOf(order.status) + 1;
     final muted = AppColors.onSurfaceVariant;
 
     return SurfaceCard(
@@ -175,13 +191,18 @@ class _SummaryState extends State<_Summary> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      delivered ? 'Delivered' : 'Estimated Delivery',
-                      style: AppText.bodySm.tint(muted),
-                    ),
+                    Text(switch (order.status) {
+                      OrderStatus.pending => 'Placed',
+                      OrderStatus.confirmed => 'Confirmed',
+                      OrderStatus.inTransit => 'Shipped',
+                      OrderStatus.delivered => 'Delivered',
+                      OrderStatus.cancelled => 'Order Cancelled',
+                    }, style: AppText.bodySm.tint(muted)),
                     const SizedBox(height: Gap.xs),
                     Text(
-                      formatDate(order.deliveryDate),
+                      cancelled
+                          ? 'Refund initiated'
+                          : formatDate(order.updatedAt),
                       style: AppText.headlineMd,
                     ),
                   ],
@@ -190,27 +211,29 @@ class _SummaryState extends State<_Summary> {
               InfoChip.status(order.status),
             ],
           ),
-          const SizedBox(height: Gap.md),
-          Semantics(
-            label: 'Shipment stage $stage of $_stages',
-            child: Row(
-              spacing: Gap.xs,
-              children: [
-                for (var i = 0; i < _stages; i++)
-                  Expanded(
-                    child: Container(
-                      height: 6,
-                      decoration: ShapeDecoration(
-                        color: i < stage
-                            ? AppColors.orange
-                            : AppColors.surfaceHighest,
-                        shape: const StadiumBorder(),
+          if (!cancelled) ...[
+            const SizedBox(height: Gap.md),
+            Semantics(
+              label: 'Shipment stage $stage of ${_path.length}',
+              child: Row(
+                spacing: Gap.xs,
+                children: [
+                  for (var i = 0; i < _path.length; i++)
+                    Expanded(
+                      child: Container(
+                        height: 6,
+                        decoration: ShapeDecoration(
+                          color: i < stage
+                              ? AppColors.orange
+                              : AppColors.surfaceHighest,
+                          shape: const StadiumBorder(),
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
           const HairLine(),
           Row(
             children: [
@@ -218,8 +241,13 @@ class _SummaryState extends State<_Summary> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('BuySmart Express', style: AppText.bodySm.tint(muted)),
-                    Text(order.trackingNumber, style: AppText.monoSm),
+                    Text(
+                      widget.paidWith == null
+                          ? 'Order Number'
+                          : 'Paid with ${widget.paidWith}',
+                      style: AppText.bodySm.tint(muted),
+                    ),
+                    Text('#${order.number}', style: AppText.monoSm),
                   ],
                 ),
               ),
@@ -249,58 +277,102 @@ class _SummaryState extends State<_Summary> {
   }
 }
 
+/// The steps of an order that isn't cancelled, first to last.
+const _path = [
+  OrderStatus.pending,
+  OrderStatus.confirmed,
+  OrderStatus.inTransit,
+  OrderStatus.delivered,
+];
+
+/// The delivery steps, newest first. The server keeps two times: when the
+/// order was placed and when its status last changed.
 class _Timeline extends StatelessWidget {
   const _Timeline(this.order);
 
+  /// The order to show.
   final Order order;
 
-  static const _icons = [
-    Symbols.check_circle,
-    Symbols.inventory_2,
-    Symbols.local_shipping,
-  ];
+  /// The icon, title and explanation of a step.
+  static (IconData, String, String) _describe(OrderStatus status) =>
+      switch (status) {
+        OrderStatus.pending => (
+          Symbols.check_circle,
+          'Order Placed',
+          'We’ve received your order',
+        ),
+        OrderStatus.confirmed => (
+          Symbols.inventory_2,
+          'Confirmed',
+          'The store is packing your items',
+        ),
+        OrderStatus.inTransit => (
+          Symbols.local_shipping,
+          'Shipped',
+          'On its way to you',
+        ),
+        OrderStatus.delivered => (
+          Symbols.home,
+          'Delivered',
+          'At your delivery address',
+        ),
+        OrderStatus.cancelled => (
+          Symbols.close,
+          'Order Cancelled',
+          'Your payment is being refunded',
+        ),
+      };
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    final events = order.events;
-    final delivered = order.status == OrderStatus.delivered;
+    final cancelled = order.status == OrderStatus.cancelled;
+    // A cancelled order only has its start and its end.
+    final steps = cancelled
+        ? const [OrderStatus.pending, OrderStatus.cancelled]
+        : _path;
+    final current = steps.indexOf(order.status);
     return SurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('Shipment Progress', style: AppText.titleLg),
           const SizedBox(height: Gap.md),
-          _TimelineStep(
-            icon: Symbols.home,
-            title: delivered ? 'Delivered' : 'Estimated Arrival',
-            detail: delivered
-                ? formatDate(order.deliveryDate)
-                : 'Expected ${formatDate(order.deliveryDate)} by 8:00 PM',
-            style: delivered ? _StepStyle.confirmed : _StepStyle.pending,
-            isLast: events.isEmpty,
-          ),
-          for (var i = events.length - 1; i >= 0; i--)
-            _TimelineStep(
-              icon: _icons[i.clamp(0, _icons.length - 1)],
-              title: events[i].title,
-              detail: events[i].detail,
-              time: formatDateTime(events[i].at),
-              style: i == 0
-                  ? _StepStyle.confirmed
-                  : i == events.length - 1 && !delivered
-                  ? _StepStyle.current
-                  : _StepStyle.done,
-              highlightTime: i == events.length - 1 && !delivered,
-              isLast: i == 0,
-            ),
+          for (var i = steps.length - 1; i >= 0; i--)
+            if (_describe(steps[i]) case (
+              final icon,
+              final title,
+              final detail,
+            ))
+              _TimelineStep(
+                icon: icon,
+                title: title,
+                detail: detail,
+                time: i == 0
+                    ? formatDateTime(order.placedAt)
+                    : i == current
+                    ? formatDateTime(order.updatedAt)
+                    : null,
+                style: i > current
+                    ? _StepStyle.pending
+                    : i == 0 || steps[i] == OrderStatus.delivered
+                    ? _StepStyle.confirmed
+                    : i < current || cancelled
+                    ? _StepStyle.done
+                    : _StepStyle.current,
+                highlightTime: i > 0 && i == current && order.isActive,
+                isLast: i == 0,
+              ),
         ],
       ),
     );
   }
 }
 
+/// How a step looks: still to come, happening now, finished, or confirmed.
 enum _StepStyle { pending, current, done, confirmed }
 
+/// One delivery step with its icon and connecting line.
 class _TimelineStep extends StatelessWidget {
   const _TimelineStep({
     required this.icon,
@@ -312,17 +384,32 @@ class _TimelineStep extends StatelessWidget {
     this.highlightTime = false,
   });
 
+  /// The step's icon.
   final IconData icon;
+
+  /// What happened.
   final String title;
+
+  /// Where it happened, or other details.
   final String detail;
+
+  /// When it happened, or null for a future step.
   final String? time;
+
+  /// How the step looks.
   final _StepStyle style;
+
+  /// Whether this is the bottom step, which has no line below it.
   final bool isLast;
+
+  /// Shows the time in orange.
   final bool highlightTime;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final muted = AppColors.onSurfaceVariant;
+    // Colours of the circle, its outline and the icon.
     final (fill, line, iconColor) = switch (style) {
       _StepStyle.pending => (
         AppColors.surfaceHigh,

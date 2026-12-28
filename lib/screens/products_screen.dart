@@ -3,7 +3,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../format.dart';
-import '../models/product.dart';
 import '../state/shop_model.dart';
 import '../theme/app_theme.dart';
 import '../widgets/buttons.dart';
@@ -12,48 +11,62 @@ import '../widgets/product_card.dart';
 import '../widgets/search_field.dart';
 import '../widgets/shop_page.dart';
 
+/// The Products tab: the catalog with search and category filters.
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen({super.key, this.category, this.query});
 
   /// Initial filters, taken from the link that opened the page.
   final String? category;
+
+  /// Text to search for at the start.
   final String? query;
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<ProductsScreen> createState() => _ProductsScreenState();
 }
 
+/// Holds the current filters.
 class _ProductsScreenState extends State<ProductsScreen> {
+  /// Text in the search box.
   late final _search = TextEditingController(text: widget.query);
-  late ProductCategory? _category = ProductCategory.fromLabel(widget.category);
 
+  /// The chosen category; null shows all.
+  late String? _category = widget.category;
+
+  /// Updates the filters when a new link opens this page.
   @override
   void didUpdateWidget(ProductsScreen old) {
     super.didUpdateWidget(old);
     if (old.category != widget.category || old.query != widget.query) {
-      _category = ProductCategory.fromLabel(widget.category);
+      _category = widget.category;
       _search.text = widget.query ?? '';
     }
   }
 
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     _search.dispose();
     super.dispose();
   }
 
+  /// Removes all filters.
   void _clear() => setState(() {
     _category = null;
     _search.clear();
   });
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final query = _search.text.trim().toLowerCase();
+    final shop = context.read<ShopModel>();
+    // Products that match both filters.
     final visible = [
-      for (final product in context.read<ShopModel>().products)
+      for (final product in shop.products)
         if ((_category == null || product.category == _category) &&
-            product.name.toLowerCase().contains(query))
+            '${product.brand} ${product.name}'.toLowerCase().contains(query))
           product,
     ];
 
@@ -100,9 +113,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
             child: Row(
               spacing: Gap.sm,
               children: [
-                for (final category in [null, ...ProductCategory.values])
+                for (final category in [null, ...shop.categories])
                   FilterPill(
-                    label: category?.label ?? 'All',
+                    label: category ?? 'All',
                     selected: category == _category,
                     onPressed: () => setState(() => _category = category),
                   ),

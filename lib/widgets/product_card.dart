@@ -6,10 +6,15 @@ import '../theme/app_theme.dart';
 import 'buttons.dart';
 import 'common.dart';
 
+/// Product box with photo, tag, stock, rating and price.
 class ProductCard extends StatelessWidget {
-  const ProductCard(this.product, {super.key});
+  const ProductCard(this.product, {super.key, this.isNew = false});
 
+  /// The product to show.
   final Product product;
+
+  /// Adds a NEW tag, unless there is a discount to show.
+  final bool isNew;
 
   /// Height of everything below the square photo.
   static double detailsHeight(BuildContext context) {
@@ -17,8 +22,10 @@ class ProductCard extends StatelessWidget {
     return 48 + scaler.scale(20) + scaler.scale(16) + scaler.scale(18);
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
+    // Opens the product's page.
     void open() => context.push('/product/${product.id}');
     final deal = product.deal;
 
@@ -33,13 +40,8 @@ class ProductCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(
-                  product.image,
-                  fit: BoxFit.cover,
-                  cacheWidth: 600,
-                  excludeFromSemantics: true,
-                ),
-                if (deal != null || product.isNew)
+                ProductImage(product.image, size: 220),
+                if (deal != null || isNew)
                   Positioned(
                     top: Gap.sm,
                     left: Gap.sm,
@@ -67,7 +69,7 @@ class ProductCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(child: StockText(product)),
-                      RatingText(product.rating),
+                      RatingText(product),
                     ],
                   ),
                   Row(
@@ -97,8 +99,10 @@ class ProductCard extends StatelessWidget {
 class _BuyPill extends StatelessWidget {
   const _BuyPill({required this.onPressed});
 
+  /// Runs on a tap.
   final VoidCallback onPressed;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -120,14 +124,18 @@ class _BuyPill extends StatelessWidget {
 class ProductGrid extends StatelessWidget {
   const ProductGrid(this.products, {super.key});
 
+  /// The products to show.
   final List<Product> products;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.crossAxisExtent;
+        // Between 2 and 5, depending on the width.
         final columns = (width / 220).ceil().clamp(2, 5);
+        // Width of one card.
         final cell = (width - Gap.md * (columns - 1)) / columns;
         return SliverGrid.builder(
           itemCount: products.length,

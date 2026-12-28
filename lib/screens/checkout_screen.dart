@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../data/api_client.dart';
 import '../format.dart';
 import '../models/account.dart';
 import '../models/order.dart';
@@ -14,24 +15,39 @@ import '../widgets/common.dart';
 import '../widgets/forms.dart';
 import '../widgets/shop_page.dart';
 
+/// Address, payment method and order details, then the confirmation.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
 
+  /// Creates the state that holds this widget's changing data.
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
+/// Holds the chosen card, the new-card form and the payment progress.
 class _CheckoutScreenState extends State<CheckoutScreen> {
+  /// Used to check the new-card fields together.
   final _form = GlobalKey<FormState>();
+
+  /// Typed card number.
   final _number = TextEditingController();
+
+  /// Typed expiry date.
   final _expiry = TextEditingController();
+
+  /// Typed security code.
   final _cvc = TextEditingController();
 
   /// Index into the saved cards; null means "use another card".
   late int? _selected = context.read<ShopModel>().cards.isEmpty ? null : 0;
-  bool _paying = false;
-  Order? _confirmed;
 
+  /// True during payment; blocks Back and double taps.
+  bool _paying = false;
+
+  /// The finished order; when set, the confirmation is shown.
+  (Order, PaymentCard, int)? _confirmed;
+
+  /// Cleans up when the widget closes.
   @override
   void dispose() {
     _number.dispose();
@@ -40,12 +56,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.dispose();
   }
 
+  /// Checks the address and card, then places the order.
   Future<void> _pay(ShopModel shop) async {
     if (_paying) return;
-    if (shop.address == null) {
-      showMessage(context, 'Add a delivery address first');
+    final address = shop.address;
+    if (address == null || !address.isComplete) {
+      showMessage(
+        context,
+        address == null
+            ? 'Add a delivery address first'
+            : 'Add a phone number and country to your address',
+      );
+      await editAddress(context, shop);
       return;
     }
+    // Either the chosen saved card or the one just typed.
     final PaymentCard card;
     if (_selected case final index?) {
       card = shop.cards[index];
@@ -62,14 +87,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     FocusScope.of(context).unfocus();
     setState(() => _paying = true);
+    // The amount on the button.
+    final paidCents = CartTotals.of(shop.cartLines).total;
     try {
       final order = await shop.placeOrder(card);
-      if (mounted) setState(() => _confirmed = order);
-    } on Exception {
+      if (mounted) setState(() => _confirmed = (order, card, paidCents));
+    } on CartChangedException {
+      if (mounted) {
+        showMessage(context, 'Your cart has changed. Check it and try again.');
+      }
+    } on OrderUnconfirmedException {
       if (mounted) {
         showMessage(
           context,
-          'Payment didn’t go through. You haven’t been charged.',
+          'We couldn’t confirm your order. Check Order History before trying '
+          'again.',
+        );
+      }
+    } on Exception catch (error) {
+      if (mounted) {
+        showMessage(
+          context,
+          errorMessage(error, 'Payment didn’t go through. Try again.'),
         );
       }
     } finally {
@@ -77,6 +116,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final shop = context.watch<ShopModel>();
@@ -100,7 +140,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
         children: [
           if (confirmed != null)
-            _Confirmation(confirmed)
+            _Confirmation(
+              confirmed.$1,
+              card: confirmed.$2,
+              paidCents: confirmed.$3,
+            )
           else if (lines.isEmpty)
             EmptyState(
               icon: Symbols.shopping_bag,
@@ -118,6 +162,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
+  /// Builds the address, payment and order sections.
   List<Widget> _checkout(ShopModel shop, List<CartLine> lines) {
     final address = shop.address;
     final totals = CartTotals.of(lines);
@@ -149,7 +194,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${address.recipient} · Home',
+                          '${address.recipient} · ${address.label}',
                           style: AppText.titleMd,
                         ),
                         const SizedBox(height: Gap.xs),
@@ -227,6 +272,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     ];
   }
 
+  /// Builds the form for a card that is used once and not saved.
   Widget _newCardFields() {
     return Form(
       key: _form,
@@ -282,6 +328,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 }
 
+/// One payment choice with a radio button.
 class _PaymentOption extends StatelessWidget {
   const _PaymentOption({
     required this.icon,
@@ -292,13 +339,25 @@ class _PaymentOption extends StatelessWidget {
     this.monoSubtitle = false,
   });
 
+  /// Icon at the left side.
   final IconData icon;
+
+  /// Name of the payment method.
   final String title;
+
+  /// Text below the title.
   final String subtitle;
+
+  /// Whether this is the chosen method.
   final bool selected;
+
+  /// Runs on a tap.
   final VoidCallback onTap;
+
+  /// Uses the number font for the subtitle.
   final bool monoSubtitle;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final color = selected ? AppColors.orange : AppColors.onSurfaceVariant;
@@ -346,11 +405,24 @@ class _PaymentOption extends StatelessWidget {
   }
 }
 
+/// The "Order Confirmed" card shown after paying.
 class _Confirmation extends StatelessWidget {
-  const _Confirmation(this.order);
+  const _Confirmation(
+    this.order, {
+    required this.card,
+    required this.paidCents,
+  });
 
+  /// The card that was charged.
+  final PaymentCard card;
+
+  /// The amount charged, with delivery and tax.
+  final int paidCents;
+
+  /// The order that was just placed.
   final Order order;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
@@ -367,7 +439,7 @@ class _Confirmation extends StatelessWidget {
           ),
           const SizedBox(height: Gap.lg),
           Text(
-            'ORDER #${order.id}',
+            'ORDER #${order.number}',
             textAlign: TextAlign.center,
             style: AppText.monoSm.tint(AppColors.orange),
           ),
@@ -379,8 +451,8 @@ class _Confirmation extends StatelessWidget {
           ),
           const SizedBox(height: Gap.sm),
           Text(
-            'Paid ${formatMoney(order.totalCents)} with ${order.paidWith}. '
-            'Estimated delivery by ${formatDate(order.deliveryDate)}.',
+            'Paid ${formatMoney(paidCents)} with ${card.label}. '
+            'Follow its progress in Order History.',
             textAlign: TextAlign.center,
             style: AppText.bodyMd.tint(AppColors.onSurfaceVariant),
           ),

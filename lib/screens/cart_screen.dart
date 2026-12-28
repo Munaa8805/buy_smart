@@ -10,9 +10,11 @@ import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/shop_page.dart';
 
+/// The shopping cart: products, quantities and the bill.
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final shop = context.watch<ShopModel>();
@@ -65,11 +67,14 @@ class CartScreen extends StatelessWidget {
   }
 }
 
+/// One product in the cart.
 class _CartTile extends StatelessWidget {
   const _CartTile(this.line);
 
+  /// The cart row to show.
   final CartLine line;
 
+  /// Sets a new quantity. At zero the row is removed, with an Undo button.
   void _change(BuildContext context, int quantity) {
     final shop = context.read<ShopModel>();
     shop.setQuantity(line.product, quantity);
@@ -84,9 +89,11 @@ class _CartTile extends StatelessWidget {
     );
   }
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final product = line.product;
+    // Opens the product's page.
     void open() => context.push('/product/${product.id}');
 
     return SurfaceCard(

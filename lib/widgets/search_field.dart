@@ -3,6 +3,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_theme.dart';
 
+/// Rounded search box with a search button.
 class SearchField extends StatelessWidget {
   const SearchField({
     super.key,
@@ -12,13 +13,22 @@ class SearchField extends StatelessWidget {
     this.onChanged,
   });
 
+  /// Holds the typed text.
   final TextEditingController controller;
+
+  /// Example shown while the box is empty.
   final String hint;
+
+  /// Runs when the search is sent.
   final ValueChanged<String> onSubmitted;
+
+  /// Runs on each key press.
   final ValueChanged<String>? onChanged;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
+    // Makes the pill-shaped outline.
     OutlineInputBorder border(Color color) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(Radii.full),
       borderSide: BorderSide(color: color),

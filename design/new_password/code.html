@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Password — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased" data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Link -->
+    <div class="flex items-center justify-between">
+      
+      <span class="flex items-center gap-gutter-xs">
+        <span class="w-7 h-7 rounded-DEFAULT bg-brand-orange text-on-brand-orange flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">BuySmart</span>
+      </span>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-xl">
+      <div id="reset-header" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-brand-orange" data-design-text-token="label-md">Create New Password</span>
+        <h1 class="font-headline text-headline-lg-mobile text-brand-white" data-design-text-token="headline-lg-mobile">Set a New Password</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Choose a strong password with at least 8 characters for your BuySmart account.
+        </p>
+      </div>
+
+      <!-- New Password Form -->
+      <form id="reset-form" class="flex flex-col gap-gutter-lg">
+        <!-- New Password -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">New Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">lock</span>
+            <input id="new-password" type="password" name="newPassword" required="" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-10 py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            <button type="button" data-target="new-password" aria-label="Show new password" class="pw-toggle-btn absolute right-gutter-md text-dark-on-surface-variant hover:text-brand-white">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Confirm Password -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Confirm Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">lock_reset</span>
+            <input id="confirm-password" type="password" name="confirmPassword" required="" minlength="8" autocomplete="new-password" placeholder="Re-enter your password" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-10 py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            <button type="button" data-target="confirm-password" aria-label="Show confirm password" class="pw-toggle-btn absolute right-gutter-md text-dark-on-surface-variant hover:text-brand-white">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <p id="pw-mismatch" hidden="" class="font-body text-body-sm text-brand-orange" data-design-text-token="body-sm">
+          Passwords do not match. Please check and try again.
+        </p>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary active:scale-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Update Password</span>
+        </button>
+      </form>
+
+      <!-- Password Updated Confirmation (toggled on submit) -->
+      <div id="reset-done-view" hidden="" class="flex flex-col items-center text-center gap-gutter-md py-gutter-sm">
+        <span class="w-14 h-14 rounded-full bg-dark-surface-container-high border border-success text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Password Updated</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Your BuySmart password has been changed. You can now sign in with your new credentials.
+          </p>
+        </div>
+        <a href="../login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:bg-dark-primary active:scale-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In Now</span>
+        </a>
+      </div>
+
+      <div class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-center gap-gutter-xs">
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Remembered your password?</span>
+        <a href="../login/Login.html" class="font-label text-label-md text-brand-orange hover:underline" data-design-text-token="label-md">Sign In</a>
+      </div>
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+        Protected by BuySmart encrypted checkout
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.pw-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-target'));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (!input || !icon) return;
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          icon.textContent = show ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      const form = document.getElementById('reset-form');
+      const header = document.getElementById('reset-header');
+      const doneView = document.getElementById('reset-done-view');
+      const newPw = document.getElementById('new-password');
+      const confirmPw = document.getElementById('confirm-password');
+      const mismatch = document.getElementById('pw-mismatch');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (newPw.value !== confirmPw.value) {
+            if (mismatch) mismatch.hidden = false;
+            return;
+          }
+          if (mismatch) mismatch.hidden = true;
+          form.hidden = true;
+          if (header) header.hidden = true;
+          if (doneView) doneView.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></html>

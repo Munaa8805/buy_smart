@@ -174,7 +174,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-mono text-mono-sm text-brand-orange" data-design-text-token="mono-sm">@alex_mercer</span>
           <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">alex@buysmart.app</span>
         </div>
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-brand-white text-on-brand-white font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro Member</span>
+        <a href="../edit-profile/EditProfile.html" aria-label="Edit profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-brand-orange border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+        </a>
       </section>
 
       <!-- Shipping Address -->
@@ -193,9 +195,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <footer class="flex items-center gap-gutter-sm">
-            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-brand-orange font-label text-label-md hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <a href="../edit-profile/EditProfile.html" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-brand-orange font-label text-label-md hover:bg-dark-surface-container-highest transition-colors duration-state-change inline-flex items-center">
               <span data-design-text-token="label-md">Edit Address</span>
-            </button>
+            </a>
           </footer>
         </article>
       </section>

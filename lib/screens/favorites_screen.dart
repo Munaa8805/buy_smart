@@ -10,9 +10,11 @@ import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/shop_page.dart';
 
+/// The Favorites tab: every saved product.
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final favorites = context.watch<ShopModel>().favorites;
@@ -44,11 +46,14 @@ class FavoritesScreen extends StatelessWidget {
   }
 }
 
+/// One favorite, with buttons to remove it or add it to the cart.
 class _FavoriteTile extends StatelessWidget {
   const _FavoriteTile(this.product);
 
+  /// The product to show.
   final Product product;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final shop = context.read<ShopModel>();
@@ -92,7 +97,7 @@ class _FavoriteTile extends StatelessWidget {
                 ),
                 Wrap(
                   spacing: Gap.sm,
-                  children: [StockText(product), RatingText(product.rating)],
+                  children: [StockText(product), RatingText(product)],
                 ),
                 const SizedBox(height: Gap.xs),
                 Row(
@@ -106,21 +111,23 @@ class _FavoriteTile extends StatelessWidget {
                     ),
                     const SizedBox(width: Gap.sm),
                     SmallPill(
-                      label: 'Add to Cart',
-                      onPressed: () {
-                        final added = shop.addToCart(product);
-                        showMessage(
-                          context,
-                          added > 0
-                              ? 'Added to cart'
-                              : 'Your cart already has the most you can order '
-                                    '(${product.maxQuantity})',
-                          action: SnackBarAction(
-                            label: 'View Cart',
-                            onPressed: () => context.push('/cart'),
-                          ),
-                        );
-                      },
+                      label: product.isSoldOut ? 'Sold Out' : 'Add to Cart',
+                      onPressed: product.isSoldOut
+                          ? null
+                          : () {
+                              final added = shop.addToCart(product);
+                              showMessage(
+                                context,
+                                added > 0
+                                    ? 'Added to cart'
+                                    : 'Your cart already has the most you can order '
+                                          '(${product.maxQuantity})',
+                                action: SnackBarAction(
+                                  label: 'View Cart',
+                                  onPressed: () => context.push('/cart'),
+                                ),
+                              );
+                            },
                     ),
                   ],
                 ),

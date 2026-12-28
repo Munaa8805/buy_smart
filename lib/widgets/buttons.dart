@@ -12,25 +12,45 @@ class PillButton extends StatelessWidget {
     this.leading,
     this.trailing,
     this.white = false,
+    this.tonal = false,
     this.busy = false,
   });
 
+  /// Text on the button.
   final String label;
+
+  /// Runs on a tap; null disables the button.
   final VoidCallback? onPressed;
+
+  /// Icon before the text.
   final IconData? leading;
+
+  /// Icon after the text.
   final IconData? trailing;
+
+  /// White instead of orange.
   final bool white;
+
+  /// Dark with a thin outline instead of orange.
+  final bool tonal;
 
   /// Shows progress and ignores taps.
   final bool busy;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    final foreground = white ? AppColors.onWhite : AppColors.onOrange;
+    // Button colour, then text and icon colour.
+    final (background, foreground) = tonal
+        ? (AppColors.surfaceHigh, AppColors.white)
+        : white
+        ? (AppColors.white, AppColors.onWhite)
+        : (AppColors.orange, AppColors.onOrange);
     return FilledButton(
       onPressed: busy ? null : onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: white ? AppColors.white : AppColors.orange,
+        backgroundColor: background,
+        side: tonal ? const BorderSide(color: AppColors.outlineVariant) : null,
         foregroundColor: foreground,
         disabledBackgroundColor: AppColors.surfaceHighest,
         disabledForegroundColor: AppColors.onSurfaceVariant,
@@ -75,7 +95,8 @@ class PillButton extends StatelessWidget {
   }
 }
 
-enum SmallPillStyle { orange, white, tonal }
+/// Colour choices for [SmallPill].
+enum SmallPillStyle { orange, white, tonal, outlined, quiet }
 
 /// Compact pill for actions inside cards.
 class SmallPill extends StatelessWidget {
@@ -88,22 +109,50 @@ class SmallPill extends StatelessWidget {
     this.trailing,
   });
 
+  /// Text on the button.
   final String label;
-  final VoidCallback onPressed;
+
+  /// Runs on a tap; null disables the button.
+  final VoidCallback? onPressed;
+
+  /// Which colours to use.
   final SmallPillStyle style;
+
+  /// Icon before the text.
   final IconData? leading;
+
+  /// Icon after the text.
   final IconData? trailing;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
-    final (background, foreground) = switch (style) {
-      SmallPillStyle.orange => (AppColors.orange, AppColors.onOrange),
-      SmallPillStyle.white => (AppColors.white, AppColors.onWhite),
-      SmallPillStyle.tonal => (AppColors.surfaceHigh, AppColors.orange),
+    // Background, text and outline colours.
+    final (background, foreground, line) = switch (style) {
+      _ when onPressed == null => (
+        AppColors.surfaceLowest,
+        AppColors.outline,
+        AppColors.outlineVariant,
+      ),
+      SmallPillStyle.orange => (AppColors.orange, AppColors.onOrange, null),
+      SmallPillStyle.white => (AppColors.white, AppColors.onWhite, null),
+      SmallPillStyle.tonal => (AppColors.surfaceHigh, AppColors.orange, null),
+      SmallPillStyle.outlined => (
+        AppColors.surfaceHigh,
+        AppColors.orange,
+        AppColors.orange,
+      ),
+      SmallPillStyle.quiet => (
+        AppColors.surfaceHigh,
+        AppColors.onSurfaceVariant,
+        AppColors.outlineVariant,
+      ),
     };
     return Material(
       color: background,
-      shape: const StadiumBorder(),
+      shape: StadiumBorder(
+        side: line == null ? BorderSide.none : BorderSide(color: line),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,
@@ -111,6 +160,7 @@ class SmallPill extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: 7),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (leading != null) ...[
                 Icon(leading, size: 14, color: foreground),
@@ -131,6 +181,7 @@ class SmallPill extends StatelessWidget {
   }
 }
 
+/// Round button with only an icon.
 class CircleIconButton extends StatelessWidget {
   const CircleIconButton({
     super.key,
@@ -143,14 +194,28 @@ class CircleIconButton extends StatelessWidget {
     this.bordered = true,
   });
 
+  /// The icon to show.
   final IconData icon;
+
+  /// Name for screen readers, also shown on a long press.
   final String label;
+
+  /// Runs on a tap.
   final VoidCallback onPressed;
+
+  /// Colour of the icon.
   final Color color;
+
+  /// Whether the icon is solid instead of outlined.
   final bool filled;
+
+  /// Width and height of the button.
   final double size;
+
+  /// Whether to draw a thin outline.
   final bool bordered;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return IconButton(
@@ -175,10 +240,16 @@ class CircleIconButton extends StatelessWidget {
 class TextLink extends StatelessWidget {
   const TextLink(this.label, {super.key, required this.onPressed, this.color});
 
+  /// The link's text.
   final String label;
+
+  /// Runs on a tap.
   final VoidCallback onPressed;
+
+  /// Text colour; orange when null.
   final Color? color;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -209,12 +280,22 @@ class FilterPill extends StatelessWidget {
     this.selectedColor = AppColors.orange,
   });
 
+  /// Text on the chip.
   final String label;
+
+  /// Whether this filter is on.
   final bool selected;
+
+  /// Runs on a tap.
   final VoidCallback onPressed;
+
+  /// Icon before the text.
   final IconData? icon;
+
+  /// Background colour while selected.
   final Color selectedColor;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -262,6 +343,7 @@ class FilterPill extends StatelessWidget {
   }
 }
 
+/// The minus, number and plus control.
 class QuantityStepper extends StatelessWidget {
   const QuantityStepper({
     super.key,
@@ -272,14 +354,25 @@ class QuantityStepper extends StatelessWidget {
     this.height = 38,
   });
 
+  /// The number shown.
   final int quantity;
+
+  /// Lowest number allowed.
   final int min;
+
+  /// Highest number allowed.
   final int max;
+
+  /// Receives the new number.
   final ValueChanged<int> onChanged;
+
+  /// Height of the control.
   final double height;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
+    // Draws the minus or plus button. [next] is the number it leads to.
     Widget button(IconData icon, String label, int next, bool enabled) {
       return IconButton(
         onPressed: enabled ? () => onChanged(next) : null,
@@ -337,6 +430,7 @@ class QuantityStepper extends StatelessWidget {
   }
 }
 
+/// On/off switch in the brand colours.
 class BrandSwitch extends StatelessWidget {
   const BrandSwitch({
     super.key,
@@ -345,10 +439,16 @@ class BrandSwitch extends StatelessWidget {
     required this.label,
   });
 
+  /// Whether the switch is on.
   final bool value;
+
+  /// Receives the new position.
   final ValueChanged<bool> onChanged;
+
+  /// Name for screen readers.
   final String label;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Semantics(

@@ -1,10 +1,25 @@
 import 'account.dart';
 
+/// Where an order is in its delivery.
 enum OrderStatus {
+  /// Received by the store.
+  pending('Order Placed'),
+
+  /// Accepted and being packed.
+  confirmed('Confirmed'),
+
+  /// On its way.
   inTransit('In Transit'),
-  delivered('Delivered');
+
+  /// Arrived.
+  delivered('Delivered'),
+
+  /// Stopped before it was shipped.
+  cancelled('Cancelled');
 
   const OrderStatus(this.label);
+
+  /// The text shown on screen.
   final String label;
 }
 
@@ -14,121 +29,121 @@ class OrderLine {
   const OrderLine({
     required this.productId,
     required this.name,
-    required this.variant,
     required this.quantity,
     required this.unitCents,
+    required this.image,
   });
 
+  /// Creates the object from saved data.
   factory OrderLine.fromJson(Map<String, dynamic> json) => OrderLine(
     productId: json['productId'] as String,
     name: json['name'] as String,
-    variant: json['variant'] as String,
     quantity: json['quantity'] as int,
     unitCents: json['unitCents'] as int,
+    // Older orders used the product id as the name of a built-in photo.
+    image: json['image'] as String? ?? 'assets/images/${json['productId']}.jpg',
   );
 
+  /// Id of the product that was bought.
   final String productId;
+
+  /// Product name at the time of purchase.
   final String name;
-  final String variant;
+
+  /// Units bought.
   final int quantity;
+
+  /// Price of one unit, in cents.
   final int unitCents;
 
+  /// Photo at the time of purchase.
+  final String image;
+
+  /// Price of all units, in cents.
   int get totalCents => unitCents * quantity;
 
+  /// Turns this object into data that can be saved.
   Map<String, dynamic> toJson() => {
     'productId': productId,
     'name': name,
-    'variant': variant,
     'quantity': quantity,
     'unitCents': unitCents,
+    'image': image,
   };
 }
 
-/// A completed shipment step. Position in [Order.events] is the stage.
-class ShipmentEvent {
-  const ShipmentEvent({
-    required this.title,
-    required this.detail,
-    required this.at,
-  });
-
-  factory ShipmentEvent.fromJson(Map<String, dynamic> json) => ShipmentEvent(
-    title: json['title'] as String,
-    detail: json['detail'] as String,
-    at: DateTime.parse(json['at'] as String),
-  );
-
-  final String title;
-  final String detail;
-  final DateTime at;
-
-  Map<String, dynamic> toJson() => {
-    'title': title,
-    'detail': detail,
-    'at': at.toIso8601String(),
-  };
-}
-
+/// A completed purchase.
 class Order {
   const Order({
     required this.id,
     required this.status,
     required this.placedAt,
-    required this.deliveryDate,
+    required this.updatedAt,
     required this.lines,
     required this.totalCents,
-    required this.paidWith,
     required this.address,
-    required this.trackingNumber,
-    this.events = const [],
   });
 
+  /// Creates the object from saved data.
   factory Order.fromJson(Map<String, dynamic> json) => Order(
     id: json['id'] as String,
     status: OrderStatus.values.byName(json['status'] as String),
     placedAt: DateTime.parse(json['placedAt'] as String),
-    deliveryDate: DateTime.parse(json['deliveryDate'] as String),
+    // Orders saved by older versions have no update time.
+    updatedAt: DateTime.parse(
+      (json['updatedAt'] ?? json['placedAt']) as String,
+    ),
     lines: [
       for (final line in json['lines'] as List)
         OrderLine.fromJson(line as Map<String, dynamic>),
     ],
     totalCents: json['totalCents'] as int,
-    paidWith: json['paidWith'] as String,
     address: Address.fromJson(json['address'] as Map<String, dynamic>),
-    trackingNumber: json['trackingNumber'] as String,
-    events: [
-      for (final event in json['events'] as List)
-        ShipmentEvent.fromJson(event as Map<String, dynamic>),
-    ],
   );
 
+  /// The server's id for the order.
   final String id;
+
+  /// How far along it is.
   final OrderStatus status;
+
+  /// When it was ordered.
   final DateTime placedAt;
 
-  /// Expected date while in transit, actual date once delivered.
-  final DateTime deliveryDate;
+  /// When the status last changed.
+  final DateTime updatedAt;
+
+  /// The products bought.
   final List<OrderLine> lines;
+
+  /// Price of the products in cents, without delivery and tax.
   final int totalCents;
-  final String paidWith;
+
+  /// Where it was sent.
   final Address address;
-  final String trackingNumber;
 
-  /// Oldest first.
-  final List<ShipmentEvent> events;
+  /// Short order number: the last 8 characters of a long [id].
+  String get number =>
+      id.length <= 12 ? id : id.substring(id.length - 8).toUpperCase();
 
+  /// Whether it can still be cancelled.
+  bool get canCancel =>
+      status == OrderStatus.pending || status == OrderStatus.confirmed;
+
+  /// Whether it is still being packed or delivered.
+  bool get isActive => canCancel || status == OrderStatus.inTransit;
+
+  /// Total units in the order.
   int get itemCount => lines.fold(0, (sum, line) => sum + line.quantity);
 
+  /// Turns this object into data that can be saved.
   Map<String, dynamic> toJson() => {
     'id': id,
     'status': status.name,
     'placedAt': placedAt.toIso8601String(),
-    'deliveryDate': deliveryDate.toIso8601String(),
+    'updatedAt': updatedAt.toIso8601String(),
     'lines': [for (final line in lines) line.toJson()],
     'totalCents': totalCents,
-    'paidWith': paidWith,
     'address': address.toJson(),
-    'trackingNumber': trackingNumber,
-    'events': [for (final event in events) event.toJson()],
   };
 }

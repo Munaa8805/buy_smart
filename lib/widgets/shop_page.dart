@@ -7,16 +7,29 @@ import '../state/shop_model.dart';
 import '../theme/app_theme.dart';
 import 'buttons.dart';
 
+/// The four tabs in the bottom navigation.
 enum ShopTab {
+  /// Deals and featured products.
   home('Home', '/home', Symbols.home),
+
+  /// The full catalog.
   products('Products', '/products', Symbols.grid_view),
+
+  /// Saved products.
   favorites('Favorites', '/favorites', Symbols.favorite),
+
+  /// Account, orders and settings.
   profile('Profile', '/profile', Symbols.person);
 
   const ShopTab(this.label, this.path, this.icon);
 
+  /// Text under the icon.
   final String label;
+
+  /// Page the tab opens.
   final String path;
+
+  /// The tab's icon.
   final IconData icon;
 }
 
@@ -47,12 +60,16 @@ class ShopPage extends StatelessWidget {
          ),
        ];
 
+  /// Fixed bar at the top.
   final Widget header;
+
+  /// The scrolling parts of the page.
   final List<Widget> slivers;
 
   /// The highlighted destination, if the page belongs to one.
   final ShopTab? tab;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,11 +97,14 @@ class ShopPage extends StatelessWidget {
   }
 }
 
+/// Spacing and bottom line shared by both headers.
 class _HeaderFrame extends StatelessWidget {
   const _HeaderFrame({required this.child});
 
+  /// Content of the header.
   final Widget child;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -102,6 +122,7 @@ class _HeaderFrame extends StatelessWidget {
 class BrandHeader extends StatelessWidget {
   const BrandHeader({super.key});
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     final (signedIn, count) = context.select(
@@ -151,12 +172,16 @@ class TitleHeader extends StatelessWidget {
     this.trailing,
   });
 
+  /// The page's title.
   final String title;
 
   /// Where back goes when there is no page underneath.
   final String fallback;
+
+  /// Widget at the right side.
   final Widget? trailing;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return _HeaderFrame(
@@ -186,15 +211,19 @@ class TitleHeader extends StatelessWidget {
   }
 }
 
+/// Goes to the previous page, or to [fallback] when there is none.
 void goBack(BuildContext context, String fallback) {
   context.canPop() ? context.pop() : context.go(fallback);
 }
 
+/// The bolt icon and the name BuySmart.
 class BrandLogo extends StatelessWidget {
   const BrandLogo({super.key, this.size = 32});
 
+  /// Width and height of the icon.
   final double size;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -222,11 +251,14 @@ class BrandLogo extends StatelessWidget {
   }
 }
 
+/// The bar with the four tabs.
 class _BottomNavigation extends StatelessWidget {
   const _BottomNavigation({required this.active});
 
+  /// The highlighted tab, or null.
   final ShopTab? active;
 
+  /// Draws this widget.
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -244,6 +276,7 @@ class _BottomNavigation extends StatelessWidget {
     );
   }
 
+  /// Draws one tab.
   Widget _item(BuildContext context, ShopTab tab, bool selected) {
     final color = selected ? AppColors.orange : AppColors.onSurfaceVariant;
     return Semantics(

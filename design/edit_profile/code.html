@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — BuySmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF6B2B',
+        'on-brand-orange': '#261813',
+        'brand-white': '#FFFFFF',
+        'on-brand-white': '#1D100C',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#261813',
+        'light-primary': '#A83900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B2B',
+        'light-on-primary-container': '#5C1C00',
+        'light-secondary': '#94492B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9E79',
+        'light-on-secondary-container': '#773317',
+        'light-tertiary': '#006686',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261813',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EC',
+        'light-surface-container': '#FFE9E2',
+        'light-surface-container-high': '#FDE3DA',
+        'light-surface-container-highest': '#F7DDD4',
+        'light-on-surface': '#261813',
+        'light-on-surface-variant': '#594138',
+        'light-outline': '#8D7167',
+        'light-outline-variant': '#E2BFB3',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#FF6B2B',
+        'dark-on-primary-container': '#5C1C00',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#591D03',
+        'dark-secondary-container': '#763216',
+        'dark-on-secondary-container': '#FD9D78',
+        'dark-tertiary': '#71D2FF',
+        'dark-on-tertiary': '#003547',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD4',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312C',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E2BFB3',
+        'dark-outline': '#A98A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased" data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
+  <div class="min-h-[884px] max-w-md mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../profile/Profile.html" aria-label="Back to Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-brand-white border border-dark-outline-variant hover:border-brand-orange transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-brand-white" data-design-text-token="headline-md">Edit Profile</h1>
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-orange font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg">
+      <form id="edit-profile-form" class="flex flex-col gap-gutter-xl" novalidate="">
+
+        <!-- Confirmation Banner -->
+        <div id="save-banner" hidden="" role="status" class="rounded-lg bg-dark-surface-container-high border border-success p-gutter-md flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col flex-1 min-w-0">
+            <span class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Profile Updated</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Your account details and shipping address have been saved.</span>
+          </div>
+        </div>
+
+        <!-- Component 1: Personal Information Inputs -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Personal Information</h2>
+          <div class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+
+            <!-- Avatar Summary Row -->
+            <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-dark-outline-variant">
+              <img src="images/image_1.png" alt="Alex Mercer" class="w-14 h-14 rounded-full object-cover border-2 border-brand-orange shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+                <span id="preview-name" class="font-title text-title-md text-brand-white" data-design-text-token="title-md">Alex Mercer</span>
+                <span id="preview-handle" class="font-mono text-mono-sm text-brand-orange" data-design-text-token="mono-sm">@alex_mercer</span>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-brand-white text-on-brand-white font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro Member</span>
+            </div>
+
+            <!-- Full Name Input -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Full Name</span>
+              <input id="input-full-name" name="fullName" type="text" value="Alex Mercer" placeholder="Enter your full name" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            </label>
+
+            <!-- Username Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Username</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">alternate_email</span>
+                <input id="input-username" name="username" type="text" value="alex_mercer" placeholder="alex_mercer" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Email Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Email Address</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+                <input id="input-email" name="email" type="email" inputmode="email" value="alex@buysmart.app" placeholder="alex@buysmart.app" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Phone Number Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Phone Number</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">call</span>
+                <input id="input-phone" name="phone" type="tel" inputmode="tel" value="+1 (415) 555-0194" placeholder="+1 (415) 555-0194" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+              </div>
+            </label>
+
+          </div>
+        </section>
+
+        <!-- Component 2: Shipping Address Inputs -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-brand-white" data-design-text-token="title-lg">Shipping Address</h2>
+          <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+
+            <!-- Address Label Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Address Label</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-brand-orange pointer-events-none" aria-hidden="true">location_on</span>
+                <input id="input-address-label" name="addressLabel" type="text" value="Home · Default" placeholder="Home, Office, etc." class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Street Address Input -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Street Address</span>
+              <input id="input-street" name="street" type="text" value="742 Valencia St" placeholder="Street number and name" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            </label>
+
+            <!-- Apt / Suite Input -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">Apt / Suite</span>
+              <input id="input-apt" name="apt" type="text" value="Apt 4B" placeholder="Apartment, suite, unit" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+            </label>
+
+            <!-- City & State Row -->
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">City</span>
+                <input id="input-city" name="city" type="text" value="San Francisco" placeholder="City" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="col-span-1 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">State</span>
+                <input id="input-state" name="state" type="text" value="CA" placeholder="CA" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none">
+              </label>
+            </div>
+
+            <!-- ZIP Code Input -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-brand-white" data-design-text-token="label-md">ZIP Code</span>
+              <input id="input-zip" name="zip" type="text" inputmode="numeric" value="94110" placeholder="T2N3L3" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-md font-mono text-body-md text-brand-white placeholder:text-dark-outline focus:border-brand-orange focus:ring-1 focus:ring-brand-orange focus:outline-none tabular-nums">
+            </label>
+
+          </div>
+        </section>
+
+        <!-- Form Actions -->
+        <section class="flex flex-col gap-gutter-sm pb-gutter-md">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Save Profile</span>
+          </button>
+
+          <a href="../profile/Profile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-brand-white font-label text-label-lg hover:border-brand-orange transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Back to Profile</span>
+          </a>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../products/Products.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-brand-white transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favorites</span>
+      </a>
+      <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-orange">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('edit-profile-form');
+      const saveBanner = document.getElementById('save-banner');
+      const fullNameInput = document.getElementById('input-full-name');
+      const usernameInput = document.getElementById('input-username');
+      const previewName = document.getElementById('preview-name');
+      const previewHandle = document.getElementById('preview-handle');
+
+      fullNameInput.addEventListener('input', () => {
+        previewName.textContent = fullNameInput.value.trim() || 'Alex Mercer';
+      });
+
+      usernameInput.addEventListener('input', () => {
+        const clean = usernameInput.value.trim().replace(/^@/, '') || 'alex_mercer';
+        previewHandle.textContent = '@' + clean;
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveBanner.hidden = false;
+        saveBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration><iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
